@@ -1,0 +1,14 @@
+/target/
+/OriginalFiles/
+/OutputFiles/
+
+
+# Eclipse Stuff
+/.settings/
+.project
+.classpath
+
+#legacy (only from my side, will remove it once I restructored my local folder structure)
+/images/
+/models/
+/output/
