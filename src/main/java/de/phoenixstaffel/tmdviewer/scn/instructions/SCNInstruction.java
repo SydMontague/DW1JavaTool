@@ -50,21 +50,25 @@ public interface SCNInstruction {
         SET_INVENTORY_SIZE((byte) 0x23, SCNInstructionSetInventorySize.class),
         STORE_RANDOM((byte) 0x24, SCNInstructionStoreRandom.class),
         STORE_DATE((byte) 0x25, SCNInstructionStoreDate.class),
-        UNKNOWN26((byte) 0x26, SCNInstructionUnknown26.class),//TODO
+        SET_TEXTBOX_SIZE((byte) 0x26, SCNInstructionSetTextboxSize.class),
         FADE_OUT_HUD((byte) 0x27, SCNInstructionFadeOutHUD.class),
         GIVE_ITEM((byte) 0x28, SCNInstructionGiveItem.class),
         TAKE_ITEM((byte) 0x29, SCNInstructionRemoveItem.class),
         ADD_MONEY((byte) 0x2A, SCNInstructionAddMoney.class),
         REDUCE_MONEY((byte) 0x2B, SCNInstructionReduceMoney.class),
+        //2C does not exist at all
         LEARN_MOVE((byte) 0x2D, SCNInstructionLearnMove.class),
-        UNKNOWN2F((byte) 0x2F, SCNInstructionUnknown2F.class),//TODO
+        GIVE_CARD((byte) 0x2F, SCNInstructionGiveCard.class),
+        TAKE_CARD((byte) 0x30, SCNInstructionTakeCard.class),
+        SET_MERIT((byte) 0x31, SCNInstructionSetMerit.class),
+        ADD_MERIT((byte) 0x32, SCNInstructionSetMerit.class),
+        //33 sets merit to 0? Not very useful...
         SET_STATS((byte) 0x34, SCNInstructionSetStats.class),
         ADD_STATS((byte) 0x35, SCNInstructionAddStats.class),
         REDUCE_STATS((byte) 0x36, SCNInstructionReduceStats.class),
         ADVANCE_TO_DATE((byte) 0x37, SCNInstructionAdvanceToDate.class),
-        ADD_MINUTES_TO_DATE((byte) 0x38, SCNInstructionAddMinutesToDate.class),//TODO
-        UNKNOWN30((byte) 0x30, SCNInstructionUnknown30.class),//TODO
-        UNKNOWN3F((byte) 0x3F, SCNInstructionUnknown3F.class),//TODO
+        ADD_MINUTES_TO_DATE((byte) 0x38, SCNInstructionAddMinutesToDate.class),
+        STORE_DIGIMON_TYPUS((byte) 0x3F, SCNInstructionStoreDigimonTypus.class),
         LOAD_DIGIMON((byte) 0x46, SCNInstructionLoadDigimon.class),
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),

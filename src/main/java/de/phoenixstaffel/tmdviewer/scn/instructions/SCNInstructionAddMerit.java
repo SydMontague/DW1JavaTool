@@ -4,13 +4,13 @@ import java.io.IOException;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
-public class SCNInstructionUnknown26 implements SCNInstruction {
-    private static final byte FIRST = 0x26;
+public class SCNInstructionAddMerit implements SCNInstruction {
+    private static final byte FIRST = 0x32;
     
     private byte empty;
     private short value;
     
-    public SCNInstructionUnknown26(SCNFile file) throws IOException {
+    public SCNInstructionAddMerit(SCNFile file) throws IOException {
         empty = file.readByte();
         value = file.readShort();
     }

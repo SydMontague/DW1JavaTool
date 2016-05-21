@@ -51,6 +51,8 @@ public class SCNInstructionIf implements SCNInstruction {
             this.op1 = file.readByte();
             this.op2 = file.readByte();
             
+            //System.out.println(actor + " " + link + " " + operation + " " + op1 + " " + op2);
+            
             if(actor == ComperatorActor.ITEM)
             {
                 if(operation == ComperatorOperation.DUNNO || operation == ComperatorOperation.IS_TRUE || operation == ComperatorOperation.IS_FALSE)

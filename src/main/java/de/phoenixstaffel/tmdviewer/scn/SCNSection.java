@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
+import de.phoenixstaffel.tmdviewer.GameFile;
 import de.phoenixstaffel.tmdviewer.scn.instructions.SCNInstruction;
 import de.phoenixstaffel.tmdviewer.scn.instructions.SCNInstructionEndSection;
 
@@ -77,7 +77,6 @@ public class SCNSection {
         this.end = end;
         headerSize = file.readShort();
         
-        int i = 0;
         while (true) {
             short section = file.readShort();
 
@@ -85,26 +84,22 @@ public class SCNSection {
                 break;
             
             sectionMap.put(section, file.readShort());
-            i++;
-            //if(i > 0x468)
-            //    break;
         }
         
         while (file.getChannel().position() < end) {
-            //System.out.println(file.getChannel().position());
             SCNInstruction instruction = SCNInstruction.craft(file.readByte(), file, end);
-            //instructions.add(instruction);
             
             //if(instruction instanceof SCNInstructionEndSection)
             //    break;
         }
         
-        /*for(Entry<Short, Short> entry : sectionMap.entrySet())
+        /*-
+        for(Entry<Short, Short> entry : sectionMap.entrySet())
         {
             file.getChannel().position(entry.getValue() + start);
             
             System.out.println("Section: " + entry.getKey() + " " + file.getChannel().position());
-            new Section(file);
+            new Section(file, end);
             
         }*/
         
@@ -115,7 +110,7 @@ public class SCNSection {
         private List<SCNInstruction> instructions = new ArrayList<>();
         
         
-        public Section(SCNFile file) throws IOException {
+        public Section(SCNFile file, long end) throws IOException {
             while (true) {
                 SCNInstruction instruction = SCNInstruction.craft(file.readByte(), file, end);
                 instructions.add(instruction);

@@ -4,12 +4,12 @@ import java.io.IOException;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
-public class SCNInstructionUnknown30 implements SCNInstruction {
+public class SCNInstructionTakeCard implements SCNInstruction {
     private static final byte FIRST = 0x30;
     
-    private byte empty;
+    private byte cardId;
     
-    public SCNInstructionUnknown30(SCNFile file) throws IOException {
-        empty = file.readByte();
+    public SCNInstructionTakeCard(SCNFile file) throws IOException {
+        cardId = file.readByte();
     }
 }
