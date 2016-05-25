@@ -39,18 +39,21 @@ public class GameFile {
     }
     
     public int readInt(long position) throws IOException {
+        intBuf.clear();
         chan.read(intBuf, position);
         intBuf.flip();
         return intBuf.getInt();
     }
     
     public short readShort(long position) throws IOException {
+        shortBuf.clear();
         chan.read(shortBuf, position);
         shortBuf.flip();
         return shortBuf.getShort();
     }
     
     public byte readByte(long position) throws IOException {
+        byteBuf.clear();
         chan.read(byteBuf, position);
         return byteBuf.get();
     }
