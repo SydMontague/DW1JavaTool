@@ -1,6 +1,6 @@
 package de.phoenixstaffel.tmdviewer.tmd;
 
-import static org.lwjgl.opengl.GL11.glColor3b;
+import static org.lwjgl.opengl.GL11.*;
 
 import java.io.IOException;
 
@@ -36,6 +36,6 @@ public class TMDColor {
     }
     
     public void render() {
-        glColor3b(red, green, blue);
+        glColor3f(Byte.toUnsignedInt(red) / 256f, Byte.toUnsignedInt(green) / 256f, Byte.toUnsignedInt(blue) / 256f);
     }
 }
