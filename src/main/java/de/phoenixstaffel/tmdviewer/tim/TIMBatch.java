@@ -9,7 +9,6 @@ import de.phoenixstaffel.tmdviewer.GameFile;
 
 /**
  * Represents a file in which multiple TIM images are stored in a sequential order.
- *
  */
 public class TIMBatch extends GameFile {
     private List<TIMFile> tims = new ArrayList<>();
@@ -34,7 +33,8 @@ public class TIMBatch extends GameFile {
     
     public void save() {
         for (TIMFile file : tims)
-            file.save(new File("output/batch"), 0);
+            for (int i = 0; i < file.getPaletteCount(); i++)
+                file.save(new File("output/batch"), i);
     }
     
 }
