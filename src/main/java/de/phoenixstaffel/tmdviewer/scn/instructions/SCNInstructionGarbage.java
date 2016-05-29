@@ -8,14 +8,14 @@ import java.util.Map;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
-public class SCNInstructionUnknownFF implements SCNInstruction {
+public class SCNInstructionGarbage implements SCNInstruction {
     private static final byte FIRST = (byte) 0xFF;
     private byte empty;
     
     
     private List<Short> garbage = new ArrayList<>();
     
-    public SCNInstructionUnknownFF(SCNFile file, long end) throws IOException {
+    public SCNInstructionGarbage(SCNFile file, long end) throws IOException {
         empty = file.readByte();
 
         while (file.getChannel().position() < end) {

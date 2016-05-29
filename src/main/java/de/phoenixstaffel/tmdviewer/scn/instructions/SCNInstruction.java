@@ -30,7 +30,7 @@ public interface SCNInstruction {
     
     enum Instruction {
         
-        SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class), //TODO
+        SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class),
         UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), //TODO
         UNKNOWN13((byte) 0x13, SCNInstructionUnknown13.class),//TODO
         UNKNOWN15((byte) 0x15, SCNInstructionUnknown15.class),//TODO
@@ -72,31 +72,31 @@ public interface SCNInstruction {
         LOAD_DIGIMON((byte) 0x46, SCNInstructionLoadDigimon.class),
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),
-        UNKNOWN49((byte) 0x49, SCNInstructionUnknown49.class),//TODO your Digimon walks somewhere, maybe pooping?
-        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class),//TODO nothing visible happens
+        CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class),//TODO does weird shit
+        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class),//TODO nothing visible happens, makes screen properly visible after evolution?
         WARP_TO((byte) 0x4B, SCNInstructionWarpTo.class),
         LOOK_AT((byte) 0x4C, SCNInstructionLookAt.class),
         SET_ROTATION((byte) 0x4D, SCNInstructionSetRotation.class),
         ENTITY_WALK_TO((byte) 0x4E, SCNInstructionEntityWalkTo.class),
-        UNKNOWN4F((byte) 0x4F, SCNInstructionUnknown4F.class),//TODO some "move camera" function, but acts weird
+        MOVE_CAMERA_TO((byte) 0x4F, SCNInstructionMoveCameraTo.class),
         MOVE_CAMERA_TO_ENTITY((byte) 0x50, SCNInstructionMoveCameraToEntity.class),
         ENTITY_WALK_TO_ENTITY((byte) 0x51, SCNInstructionEntityWalkToEntity.class),
         ENTITY_WALK_TO_WITH_CAMERA((byte) 0x52, SCNInstructionEntityWalkToWithCamera.class),
-        PLAY_ANIMATION_AT((byte) 0x53, SCNInstructionPlayAnimationAt.class),
-        UNKNOWN55((byte) 0x55, SCNInstructionUnknown55.class),//TODO some values got changed but nothing observable 
+        ENTITY_WALK_TO_ENTITY_WITH_CAMERA((byte) 0x53, SCNInstructionEntityWalkToEntityWithCamera.class),
+        SET_TEXTBOX_ORIGIN((byte) 0x55, SCNInstructionSetTextboxOrigin.class),
         PLAY_ANIMATION((byte) 0x56, SCNInstructionPlayAnimation.class),
         SET_OBJECT_VISIBILITY((byte) 0x57, SCNInstructionSetObjectVisibility.class),
         TELEPORT((byte) 0x58, SCNInstructionTeleport.class),
         PLAY_SOUND((byte) 0x5A, SCNInstructionPlaySound.class),
         SET_BGM((byte) 0x5D, SCNInstructionSetBGM.class),
         CALL_SUBROUTINE((byte) 0x64, SCNInstructionCallSubroutine.class),
-        UNKNOWN65((byte) 0x65, SCNInstructionUnknown65.class),//TODO
+        REMOVE_CONDITION((byte) 0x65, SCNInstructionRemoveCondition.class),
         START_BATTLE((byte) 0x66, SCNInstructionStartBattle.class),
         DELAY((byte) 0x67, SCNInstructionDelay.class),
         SET_TEXTBOX_AUTOCLOSE((byte) 0x68, SCNInstructionSetTexboxAutoclose.class),
         DEAL_MAP_DAMAGE((byte) 0x69, SCNInstructionDealMapDamage.class),
         SET_AUTOTALK((byte) 0x6A, SCNInstructionSetAutotalk.class),
-        UNKNOWN6B((byte) 0x6B, SCNInstructionUnknown6B.class),//TODO
+        UNKNOWN6B((byte) 0x6B, SCNInstructionUnknown6B.class),//TODO has something to do with tournaments
         MOVE_ENTITY_TO((byte) 0x6C, SCNInstructionMoveEntityTo.class),
         ROTATE_3DOBJECT((byte) 0x70, SCNInstructionRotate3DObject.class),//TODO figure out how exactly it works
         MOVE_OBJECT_TO((byte) 0x71, SCNInstructionMoveObjectTo.class),
@@ -104,18 +104,18 @@ public interface SCNInstruction {
         MOVE_ENTITY_TO_AXIS_WITH_CAMERA((byte) 0x73, SCNInstructionMoveEntityToAxisWithCamera.class),
         SPAWN_ITEM((byte) 0x74, SCNInstructionSpawnItem.class),
         SPAWN_CHEST((byte) 0x75, SCNInstructionSpawnChest.class),
-        UNKNOWN76((byte) 0x76, SCNInstructionUnknown76.class),//TODO softlocks the game in Greylords, might be different size than assumed
-        UNKNOWN77((byte) 0x77, SCNInstructionUnknown77.class),//TODO
-        UNKNOWN78((byte) 0x78, SCNInstructionUnknown78.class),//TODO
-        UNKNOWN79((byte) 0x79, SCNInstructionUnknown79.class),//TODO nothing happened
-        UNKNOWN7A((byte) 0x7A, SCNInstructionUnknown7A.class),//TODO 
+        SPAWN_BOULDER((byte) 0x76, SCNInstructionSpawnBoulder.class),
+        MOVE_BOULDER((byte) 0x77, SCNInstructionMoveBoulder.class), 
+        DESPAWN_BOULDER((byte) 0x78, SCNInstructionDespawnBoulder.class),
+        UNKNOWN79((byte) 0x79, SCNInstructionUnknown79.class),//TODO unload model?
+        UNKNOWN7A((byte) 0x7A, SCNInstructionUnknown7A.class),//TODO something with King Sukamon, gets only used once...
         UNKNOWN7B((byte) 0x7B, SCNInstructionUnknown7B.class),//TODO call some code? horribly crashy, all found uses "kill" your Digimon
         UNKNOWN7C((byte) 0x7C, SCNInstructionUnknown7C.class),//TODO nothing happened
         SPAWN_SPRITE_AT_ENTITY((byte) 0x7E, SCNInstructionSpawnSpriteAtEntity.class),
-        SET_SCRIPT((byte) 0xFB, SCNInstructionSetScript.class),//TODO
-        END_SECTION((byte) 0xFE, SCNInstructionEndSection.class),//TODO
-        UNKNOWNFF((byte) 0xFF, SCNInstructionUnknownFF.class);//TODO garbage section - everything in this section is unused
-        
+        SET_SCRIPT((byte) 0xFB, SCNInstructionSetScript.class),
+        END_SECTION((byte) 0xFE, SCNInstructionEndSection.class),
+        GARBAGE((byte) 0xFF, SCNInstructionGarbage.class);
+
         private final byte value;
         private final Class<? extends SCNInstruction> instruction;
         

@@ -7,9 +7,9 @@ import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 public class SCNInstructionUnknown79 implements SCNInstruction {
     private static final byte FIRST = 0x79;
     
-    private byte empty;
+    private byte digimonId;
     
     public SCNInstructionUnknown79(SCNFile file) throws IOException {
-        empty = file.readByte();
+        digimonId = file.readByte();
     }
 }

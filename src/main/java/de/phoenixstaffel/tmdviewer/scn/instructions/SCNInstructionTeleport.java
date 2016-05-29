@@ -4,13 +4,16 @@ import java.io.IOException;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
+/**
+ * Teleports you to a specified map, like Birdramon's transport would. <br />
+ * The 1st byte defines the memory address in which the target screen is written into.
+ */
 public class SCNInstructionTeleport implements SCNInstruction {
     private static final byte FIRST = 0x58;
     
-    private byte target; //TODO map targets
-    //TODO check whether targets are consistent at different maps
+    private byte pstat;
     
     public SCNInstructionTeleport(SCNFile file) throws IOException {
-        target = file.readByte();
+        pstat = file.readByte();
     }
 }

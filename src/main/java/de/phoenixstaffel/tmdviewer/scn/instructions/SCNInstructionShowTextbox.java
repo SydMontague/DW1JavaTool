@@ -28,6 +28,6 @@ public class SCNInstructionShowTextbox implements SCNInstruction {
             
         } while(!letter.equals("") && file.getChannel().position() < end);
         
-        //System.out.println(builder.toString());
+        System.out.println(builder.toString());
     }
 }
