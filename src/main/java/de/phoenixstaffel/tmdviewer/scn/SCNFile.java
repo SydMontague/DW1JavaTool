@@ -28,6 +28,8 @@ public class SCNFile extends GameFile {
         
         for (int i = 0; i < pointers.length - 1; i++) // last pointer points to EOF
         {
+
+            System.out.println("Script " + i + " " + pointers[i]);
             getChannel().position(pointers[i]);
             try {
                 sections[i] = new SCNScript(this, i + 1 < pointers.length ? pointers[i + 1] : getChannel().size());

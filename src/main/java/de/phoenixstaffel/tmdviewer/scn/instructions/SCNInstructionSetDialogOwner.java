@@ -4,7 +4,6 @@ import java.io.IOException;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
-//TODO probably "set dialogue character" - source Romsstar
 public class SCNInstructionSetDialogOwner implements SCNInstruction {
     private static final byte FIRST = 0x1B;
     

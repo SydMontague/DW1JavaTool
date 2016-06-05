@@ -13,6 +13,6 @@ public class SCNInstructionUnknown13 implements SCNInstruction {
     public SCNInstructionUnknown13(SCNFile file) throws IOException {
         empty = file.readByte();
         value = file.readShort();
-        //System.out.println(Integer.toHexString(FIRST));
+        //System.out.println(Integer.toHexString(FIRST) + " " + Integer.toHexString(empty) + " " + Integer.toHexString(value) + " " + file.getChannel().position());
     }
 }

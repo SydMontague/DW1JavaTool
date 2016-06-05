@@ -18,7 +18,7 @@ enum ModifyStats {
     STARTED_BATTLES(15),
     FLED_BATTLES(16),
     TOURNAMENTS_WON(17), 
-    TOURNAMENT_POINTS(18), //TODO unclear, got 3 for winning, though
+    TOURNAMENT_WINS(18),
     TOURNAMENTS_LOST(19), 
     WEIGHT(20),
     TAMER_LEVEL(21);

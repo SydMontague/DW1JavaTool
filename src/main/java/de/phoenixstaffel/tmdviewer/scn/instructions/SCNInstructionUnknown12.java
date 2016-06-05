@@ -11,6 +11,6 @@ public class SCNInstructionUnknown12 implements SCNInstruction{
     public SCNInstructionUnknown12(SCNFile file) throws IOException {
         empty = file.readByte();
         
-        //System.out.println(Integer.toHexString(FIRST));
+        //System.out.println(Integer.toHexString(FIRST) + " " + Integer.toHexString(empty));
     }
 }

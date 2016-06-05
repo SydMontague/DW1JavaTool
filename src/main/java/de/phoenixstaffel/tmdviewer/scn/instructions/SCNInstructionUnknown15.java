@@ -10,5 +10,6 @@ public class SCNInstructionUnknown15 implements SCNInstruction {
     
     public SCNInstructionUnknown15(SCNFile file) throws IOException {
         empty = file.readByte();
+        //System.out.println(Integer.toHexString(FIRST) + " " + Integer.toHexString(empty) + " " + file.getChannel().position());
     }
 }

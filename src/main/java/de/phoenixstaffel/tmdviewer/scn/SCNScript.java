@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import de.phoenixstaffel.tmdviewer.scn.instructions.SCNInstruction;
+
 public class SCNScript {
     private short headerSize;
     private Map<Short, SCNSection> sectionMap = new HashMap<>();
@@ -27,9 +29,14 @@ public class SCNScript {
             pointerMap.put(section, file.readShort());
         }
         
+        while(file.getChannel().position() < end)
+        {
+            SCNInstruction.craft(file.readByte(), file, end);
+        }
+        /*
         for (Entry<Short, Short> entry : pointerMap.entrySet()) {
             file.getChannel().position(entry.getValue() + start);
             sectionMap.put(entry.getKey(), new SCNSection(file, end));
-        }
+        }*/
     }
 }

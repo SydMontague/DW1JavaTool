@@ -15,5 +15,7 @@ public class SCNInstructionSetScript implements SCNInstruction {
         empty = file.readByte();
         scriptId = file.readShort();
         mapId = file.readShort();
+        
+        System.out.println(scriptId + " to " + mapId);
     }
 }

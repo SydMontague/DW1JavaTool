@@ -11,7 +11,7 @@ public interface SCNInstruction {
     public static SCNInstruction craft(byte firstByte, SCNFile file, long end) throws IOException {
         Instruction instr = Instruction.get(firstByte);
         
-        //System.out.println(instr);
+        // System.out.println(instr);
         try {
             try {
                 return instr.getInstruction().getConstructor(SCNFile.class, long.class).newInstance(file, end);
@@ -31,13 +31,13 @@ public interface SCNInstruction {
     enum Instruction {
         
         SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class),
-        UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), //TODO
-        UNKNOWN13((byte) 0x13, SCNInstructionUnknown13.class),//TODO
-        UNKNOWN15((byte) 0x15, SCNInstructionUnknown15.class),//TODO
-        JUMP((byte) 0x16, SCNInstructionJump.class),//TODO
-        UNKNOWN17((byte) 0x17, SCNInstructionUnknown17.class),//TODO
-        UNKNOWN18((byte) 0x18, SCNInstructionUnknown18.class),//TODO
-        IF((byte) 0x19, SCNInstructionIf.class),//TODO
+        UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), // TODO
+        UNKNOWN13((byte) 0x13, SCNInstructionUnknown13.class), // TODO
+        UNKNOWN15((byte) 0x15, SCNInstructionUnknown15.class), // TODO
+        JUMP((byte) 0x16, SCNInstructionJump.class),
+        JUMP_TO_SCRIPT_SECTION((byte) 0x17, SCNInstructionJumpToScriptSection.class),
+        SWITCH((byte) 0x18, SCNInstructionSwitch.class),
+        IF((byte) 0x19, SCNInstructionIf.class),
         SHOW_TEXTBOX((byte) 0x1A, SCNInstructionShowTextbox.class),
         SET_DIALOG_OWNER((byte) 0x1B, SCNInstructionSetDialogOwner.class),
         SET_TRIGGER((byte) 0x1C, SCNInstructionSetTrigger.class),
@@ -56,13 +56,13 @@ public interface SCNInstruction {
         TAKE_ITEM((byte) 0x29, SCNInstructionRemoveItem.class),
         ADD_MONEY((byte) 0x2A, SCNInstructionAddMoney.class),
         REDUCE_MONEY((byte) 0x2B, SCNInstructionReduceMoney.class),
-        //2C does not exist at all
+        // 2C does not exist at all
         LEARN_MOVE((byte) 0x2D, SCNInstructionLearnMove.class),
         GIVE_CARD((byte) 0x2F, SCNInstructionGiveCard.class),
         TAKE_CARD((byte) 0x30, SCNInstructionTakeCard.class),
         SET_MERIT((byte) 0x31, SCNInstructionSetMerit.class),
         ADD_MERIT((byte) 0x32, SCNInstructionSetMerit.class),
-        //33 sets merit to 0? Not very useful...
+        // 33 sets merit to 0? Not very useful...
         SET_STATS((byte) 0x34, SCNInstructionSetStats.class),
         ADD_STATS((byte) 0x35, SCNInstructionAddStats.class),
         REDUCE_STATS((byte) 0x36, SCNInstructionReduceStats.class),
@@ -72,8 +72,8 @@ public interface SCNInstruction {
         LOAD_DIGIMON((byte) 0x46, SCNInstructionLoadDigimon.class),
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),
-        CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class),//TODO does weird shit
-        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class),//TODO nothing visible happens, makes screen properly visible after evolution?
+        CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class), // TODO does weird shit
+        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class), // TODO nothing visible happens, makes screen properly visible after evolution?
         WARP_TO((byte) 0x4B, SCNInstructionWarpTo.class),
         LOOK_AT((byte) 0x4C, SCNInstructionLookAt.class),
         SET_ROTATION((byte) 0x4D, SCNInstructionSetRotation.class),
@@ -96,26 +96,26 @@ public interface SCNInstruction {
         SET_TEXTBOX_AUTOCLOSE((byte) 0x68, SCNInstructionSetTexboxAutoclose.class),
         DEAL_MAP_DAMAGE((byte) 0x69, SCNInstructionDealMapDamage.class),
         SET_AUTOTALK((byte) 0x6A, SCNInstructionSetAutotalk.class),
-        UNKNOWN6B((byte) 0x6B, SCNInstructionUnknown6B.class),//TODO has something to do with tournaments
+        UNKNOWN6B((byte) 0x6B, SCNInstructionUnknown6B.class), // TODO has something to do with tournaments
         MOVE_ENTITY_TO((byte) 0x6C, SCNInstructionMoveEntityTo.class),
-        ROTATE_3DOBJECT((byte) 0x70, SCNInstructionRotate3DObject.class),//TODO figure out how exactly it works
+        ROTATE_3DOBJECT((byte) 0x70, SCNInstructionRotate3DObject.class), // TODO figure out how exactly it works
         MOVE_OBJECT_TO((byte) 0x71, SCNInstructionMoveObjectTo.class),
         MOVE_ENTITY_TO_AXIS((byte) 0x72, SCNInstructionMoveEntityToAxis.class),
         MOVE_ENTITY_TO_AXIS_WITH_CAMERA((byte) 0x73, SCNInstructionMoveEntityToAxisWithCamera.class),
         SPAWN_ITEM((byte) 0x74, SCNInstructionSpawnItem.class),
         SPAWN_CHEST((byte) 0x75, SCNInstructionSpawnChest.class),
         SPAWN_BOULDER((byte) 0x76, SCNInstructionSpawnBoulder.class),
-        MOVE_BOULDER((byte) 0x77, SCNInstructionMoveBoulder.class), 
+        MOVE_BOULDER((byte) 0x77, SCNInstructionMoveBoulder.class),
         DESPAWN_BOULDER((byte) 0x78, SCNInstructionDespawnBoulder.class),
-        UNKNOWN79((byte) 0x79, SCNInstructionUnknown79.class),//TODO unload model?
-        UNKNOWN7A((byte) 0x7A, SCNInstructionUnknown7A.class),//TODO something with King Sukamon, gets only used once...
-        UNKNOWN7B((byte) 0x7B, SCNInstructionUnknown7B.class),//TODO call some code? horribly crashy, all found uses "kill" your Digimon
-        UNKNOWN7C((byte) 0x7C, SCNInstructionUnknown7C.class),//TODO nothing happened
+        UNKNOWN79((byte) 0x79, SCNInstructionUnknown79.class), // TODO unload model?
+        UNKNOWN7A((byte) 0x7A, SCNInstructionUnknown7A.class), // TODO something with King Sukamon, gets only used once...
+        UNKNOWN7B((byte) 0x7B, SCNInstructionUnknown7B.class), // TODO call some code? horribly crashy, all found uses "kill" your Digimon
+        UNKNOWN7C((byte) 0x7C, SCNInstructionUnknown7C.class), // TODO nothing happened
         SPAWN_SPRITE_AT_ENTITY((byte) 0x7E, SCNInstructionSpawnSpriteAtEntity.class),
         SET_SCRIPT((byte) 0xFB, SCNInstructionSetScript.class),
         END_SECTION((byte) 0xFE, SCNInstructionEndSection.class),
         GARBAGE((byte) 0xFF, SCNInstructionGarbage.class);
-
+        
         private final byte value;
         private final Class<? extends SCNInstruction> instruction;
         

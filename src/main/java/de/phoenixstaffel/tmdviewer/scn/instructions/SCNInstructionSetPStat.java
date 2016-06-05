@@ -5,6 +5,11 @@ import java.io.IOException;
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
 //0xC159D1 to 0xC15AD0
+/**
+ * Sets a "player stat" to the given value.
+ * 
+ * Player stats are indexed bytes starting at 0xC159D1
+ */
 public class SCNInstructionSetPStat implements SCNInstruction {
     private static final byte FIRST = 0x1E;
     
