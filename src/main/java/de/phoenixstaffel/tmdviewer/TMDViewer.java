@@ -83,9 +83,8 @@ public class TMDViewer {
             model = new TMDFile(file);
     }
     
-    private void setActiveTexture(File file) throws IOException {
-        TIMFile image = new TIMFile(file);
-        
+    private void setActiveTexture(TIMFile image) {
+
         int texture = glGenTextures();
         glBindTexture(GL_TEXTURE_2D, texture);
         
@@ -97,6 +96,11 @@ public class TMDViewer {
         // TODO DIRTY
         IMAGE_SIZE_X = image.getWidth();
         IMAGE_SIZE_Y = image.getHeight();
+    }
+    
+    private void setActiveTexture(File file) throws IOException {
+        TIMFile image = new TIMFile(file);
+        setActiveTexture(image);
     }
     
     private void init() {

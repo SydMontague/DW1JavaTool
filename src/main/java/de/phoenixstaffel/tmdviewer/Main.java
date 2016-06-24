@@ -8,7 +8,7 @@ import javax.imageio.stream.FileImageOutputStream;
 import javax.imageio.stream.ImageOutputStream;
 
 import de.phoenixstaffel.tmdviewer.dependencies.GifSequenceWriter;
-import de.phoenixstaffel.tmdviewer.scn.SCNFile;
+import de.phoenixstaffel.tmdviewer.map.MAPFile;
 import de.phoenixstaffel.tmdviewer.tim.TIMFile;
 
 public class Main {
@@ -16,11 +16,18 @@ public class Main {
     private static int SIZE_X = 16;
     private static int SIZE_Y = 16;
     
+    
     //TODO read these files from the ROM and modify it
     //TODO check YAKA22.MAP why it is malformatted
     public static void main(String[] args) throws IOException {
         
-        new SCNFile(new File("OriginalFiles/SCN/DG.SCN"));        
+        //new SCNFile(new File("OriginalFiles/SCN/DG.SCN"), 223);
+        //new SCNFile(new File("OriginalFiles/SCN/MAPHEAD.SCN"), 1);       
+        
+        //new TIMFile(FileChannel.open(new File("OriginalFiles/ETCHI/EFEDAT.EFE").toPath()).position(0x104C), "lol").save(new File("OutputFiles/Test.PNG"), 0);
+        //new MMDFile(new File("models/GABU.MMD"));
+        //new SCNFile(new File("OriginalFiles/SCN/GARBAGE.SCN"));
+        
         //new SCNFile(new File("OriginalFiles/SCN/MAPHEAD.SCN"));
             /*for (File f : new File("OriginalFiles/MAP").listFiles())
                 for (File f2 : f.listFiles((a, b) -> b.endsWith(".MAP"))) {
@@ -33,7 +40,7 @@ public class Main {
                 }*/
         
         //new MAPFile(new File("OriginalFiles\\MAP\\MAP3\\GCAN05.MAP"));//.savee(new File("OutputFiles/"));//.saveImage(new File("OutputFiles/Test.PNG"));
-        //new MAPFile(new File("OriginalFiles\\MAP\\MAP5\\YAKA22.MAP"));//.savee(new File("OutputFiles/"));//.saveImage(new File("OutputFiles/Test.PNG"));
+        new MAPFile(new File("OriginalFiles\\MAP\\MAP1\\MAYO06.MAP"));//.savee(new File("OutputFiles/"));//.saveImage(new File("OutputFiles/Test.PNG"));
         //new TFSFile(new File("OriginalFiles\\MAP\\MAP1\\MAYO01.TFS"));//.saveImage(new File("OutputFiles/Test.PNG"));
         //new TFSFile(new File("OriginalFiles\\MAP\\MAP1\\MAYO01.TFS")).saveImage(new File("OutputFiles/Test.PNG"));
         //new TFSFile(new File("OriginalFiles\\MAP\\MAP11\\GOMI01.TFS")).saveImage(new File("OutputFiles/Test.PNG"));

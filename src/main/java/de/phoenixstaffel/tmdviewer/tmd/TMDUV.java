@@ -24,6 +24,6 @@ public class TMDUV {
     int i = 0;
     
     public void render() {
-        glTexCoord2f((uvx) / TMDViewer.IMAGE_SIZE_X, (uvy) / TMDViewer.IMAGE_SIZE_Y); // TODO magic values, only work for TAKA.TMD / TAKA.TIM
+        glTexCoord2f((uvx) / TMDViewer.IMAGE_SIZE_X, (uvy) / TMDViewer.IMAGE_SIZE_Y);
     }
 }
