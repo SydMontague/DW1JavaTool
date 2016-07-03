@@ -1,16 +1,52 @@
 package de.phoenixstaffel.tmdviewer;
 
-import static org.lwjgl.glfw.GLFW.*;
-import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_SPACE;
+import static org.lwjgl.glfw.GLFW.GLFW_RELEASE;
+import static org.lwjgl.glfw.GLFW.GLFW_VISIBLE;
+import static org.lwjgl.glfw.GLFW.glfwCreateWindow;
+import static org.lwjgl.glfw.GLFW.glfwDestroyWindow;
+import static org.lwjgl.glfw.GLFW.glfwInit;
+import static org.lwjgl.glfw.GLFW.glfwMakeContextCurrent;
+import static org.lwjgl.glfw.GLFW.glfwPollEvents;
+import static org.lwjgl.glfw.GLFW.glfwSetErrorCallback;
+import static org.lwjgl.glfw.GLFW.glfwSetKeyCallback;
+import static org.lwjgl.glfw.GLFW.glfwSetWindowShouldClose;
+import static org.lwjgl.glfw.GLFW.glfwSwapBuffers;
+import static org.lwjgl.glfw.GLFW.glfwSwapInterval;
+import static org.lwjgl.glfw.GLFW.glfwTerminate;
+import static org.lwjgl.glfw.GLFW.glfwWindowHint;
+import static org.lwjgl.glfw.GLFW.glfwWindowShouldClose;
+import static org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT;
+import static org.lwjgl.opengl.GL11.GL_CULL_FACE;
+import static org.lwjgl.opengl.GL11.GL_CW;
+import static org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT;
+import static org.lwjgl.opengl.GL11.GL_NEAREST;
+import static org.lwjgl.opengl.GL11.GL_RGBA;
+import static org.lwjgl.opengl.GL11.GL_SMOOTH;
+import static org.lwjgl.opengl.GL11.GL_TEXTURE_2D;
+import static org.lwjgl.opengl.GL11.GL_TEXTURE_MAG_FILTER;
+import static org.lwjgl.opengl.GL11.GL_TEXTURE_MIN_FILTER;
+import static org.lwjgl.opengl.GL11.GL_TRUE;
+import static org.lwjgl.opengl.GL11.GL_UNSIGNED_BYTE;
+import static org.lwjgl.opengl.GL11.glBindTexture;
+import static org.lwjgl.opengl.GL11.glClear;
+import static org.lwjgl.opengl.GL11.glColor3f;
+import static org.lwjgl.opengl.GL11.glEnable;
+import static org.lwjgl.opengl.GL11.glFrontFace;
+import static org.lwjgl.opengl.GL11.glGenTextures;
+import static org.lwjgl.opengl.GL11.glRotatef;
+import static org.lwjgl.opengl.GL11.glShadeModel;
+import static org.lwjgl.opengl.GL11.glTexImage2D;
+import static org.lwjgl.opengl.GL11.glTexParameteri;
 
 import java.io.File;
 import java.io.IOException;
 
-import org.lwjgl.Sys;
+import org.lwjgl.Version;
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.glfw.GLFWKeyCallback;
 import org.lwjgl.opengl.GL;
-import org.lwjgl.opengl.GL11;
 
 import de.phoenixstaffel.tmdviewer.mmd.MMDFile;
 import de.phoenixstaffel.tmdviewer.tim.TIMFile;
@@ -45,9 +81,11 @@ public class TMDViewer {
         }
         
         glfwDestroyWindow(window);
-        keyCallback.release();
+        keyCallback.close();
+        //keyCallback.release();
         glfwTerminate();
-        errorCallback.release();
+        errorCallback.close();
+        //errorCallback.release();
     }
     
     private void loop() throws IOException {
@@ -63,7 +101,7 @@ public class TMDViewer {
         setActiveModel(files[i]);
         
         glRotatef(180f, 1, 0, 0);
-        while (glfwWindowShouldClose(window) == GL_FALSE) {
+        while (glfwWindowShouldClose(window)) {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             
             glRotatef(1f, 1, -0f, 0);
@@ -104,11 +142,11 @@ public class TMDViewer {
     }
     
     private void init() {
-        System.out.println("LWJGL Version " + Sys.getVersion() + " is working.");
+        System.out.println("LWJGL Version " + Version.getVersion() + " is working.");
         
         glfwSetErrorCallback(errorCallback = GLFWErrorCallback.createPrint(System.err));
         
-        if (glfwInit() != GL11.GL_TRUE)
+        if (glfwInit())
             throw new IllegalStateException("Unable to initialize GLFW");
         
         glfwWindowHint(GLFW_VISIBLE, GL_TRUE);
@@ -119,7 +157,7 @@ public class TMDViewer {
             @Override
             public void invoke(long win, int key, int scancode, int action, int mods) {
                 if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE)
-                    glfwSetWindowShouldClose(win, GL_TRUE);
+                    glfwSetWindowShouldClose(win, true);
                 
                 if (key == GLFW_KEY_SPACE && action == GLFW_RELEASE) {
                     if (++i >= files.length)
