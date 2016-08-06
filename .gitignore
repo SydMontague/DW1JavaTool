@@ -8,7 +8,7 @@
 .project
 .classpath
 
-#legacy (only from my side, will remove it once I restructored my local folder structure)
+#legacy (only from my side, will remove it once I restructured my local folder structure)
 /images/
 /models/
 /output/

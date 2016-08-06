@@ -142,4 +142,94 @@ public class Utils {
             
         }
     }
+    
+    public static String convertToHex(String str) {
+        StringBuilder b = new StringBuilder();
+        
+        for(char c : str.toCharArray()) {            
+            
+            switch(c) {
+                default: b.append("00 00 "); break;
+                case '\n': b.append("0D 00 "); break;
+                
+                case '0': b.append("82 4F "); break;
+                case '1': b.append("82 50 "); break;
+                case '2': b.append("82 51 "); break;
+                case '3': b.append("82 52 "); break;
+                case '4': b.append("82 53 "); break;
+                case '5': b.append("82 54 "); break;
+                case '6': b.append("82 55 "); break;
+                case '7': b.append("82 56 "); break;
+                case '8': b.append("82 57 "); break;
+                case '9': b.append("82 58 "); break;
+
+                case 'A': b.append("82 60 "); break;
+                case 'B': b.append("82 61 "); break;
+                case 'C': b.append("82 62 "); break;
+                case 'D': b.append("82 63 "); break;
+                case 'E': b.append("82 64 "); break;
+                case 'F': b.append("82 65 "); break;
+                case 'G': b.append("82 66 "); break;
+                case 'H': b.append("82 67 "); break;
+                case 'I': b.append("82 68 "); break;
+                case 'J': b.append("82 69 "); break;
+                case 'K': b.append("82 6A "); break;
+                case 'L': b.append("82 6B "); break;
+                case 'M': b.append("82 6C "); break;
+                case 'N': b.append("82 6D "); break;
+                case 'O': b.append("82 6E "); break;
+                case 'P': b.append("82 6F "); break;
+                case 'Q': b.append("82 70 "); break;
+                case 'R': b.append("82 71 "); break;
+                case 'S': b.append("82 72 "); break;
+                case 'T': b.append("82 73 "); break;
+                case 'U': b.append("82 74 "); break;
+                case 'V': b.append("82 75 "); break;
+                case 'W': b.append("82 76 "); break;
+                case 'X': b.append("82 77 "); break;
+                case 'Y': b.append("82 78 "); break;
+                case 'Z': b.append("82 79 "); break;
+
+                case 'a': b.append("82 81 "); break;
+                case 'b': b.append("82 82 "); break;
+                case 'c': b.append("82 83 "); break;
+                case 'd': b.append("82 84 "); break;
+                case 'e': b.append("82 85 "); break;
+                case 'f': b.append("82 86 "); break;
+                case 'g': b.append("82 87 "); break;
+                case 'h': b.append("82 88 "); break;
+                case 'i': b.append("82 89 "); break;
+                case 'j': b.append("82 8A "); break;
+                case 'k': b.append("82 8B "); break;
+                case 'l': b.append("82 8C "); break;
+                case 'm': b.append("82 8D "); break;
+                case 'n': b.append("82 8E "); break;
+                case 'o': b.append("82 8F "); break;
+                case 'p': b.append("82 90 "); break;
+                case 'q': b.append("82 91 "); break;
+                case 'r': b.append("82 92 "); break;
+                case 's': b.append("82 93 "); break;
+                case 't': b.append("82 94 "); break;
+                case 'u': b.append("82 95 "); break;
+                case 'v': b.append("82 96 "); break;
+                case 'w': b.append("82 97 "); break;
+                case 'x': b.append("82 98 "); break;
+                case 'y': b.append("82 99 "); break;
+                case 'z': b.append("82 9A "); break;
+                
+                case ' ': b.append("81 40 "); break;
+                case '.': b.append("81 42 "); break;
+                case ',': b.append("81 43 "); break;
+                case ':': b.append("81 46 "); break;
+                case ';': b.append("81 47 "); break;
+                case '?': b.append("81 48 "); break;
+                case '!': b.append("81 49 "); break;
+                case '\'': b.append("81 75 "); break;
+                case '"': b.append("81 76 "); break;
+                case '-': b.append("81 7C "); break;
+            }
+        }
+        
+        return b.toString();
+    }
 }

@@ -65,10 +65,7 @@ public class TMDFile extends GameFile {
     }
     
     public void render() {
-        
-        int i = 0;
         for (TMDObject tmdObject : objects) {
-            //if(i++ == 3)
             tmdObject.render();
         }
         

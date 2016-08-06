@@ -9,7 +9,7 @@ import static org.lwjgl.opengl.GL11.glColor3f;
 
 import java.io.IOException;
 
-/*
+/*-
  * flag
  * 0 - enable light source calculation
  *  0 = store normals
