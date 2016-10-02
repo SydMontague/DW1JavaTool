@@ -2,7 +2,6 @@ package de.phoenixstaffel.tmdviewer.map;
 
 import java.io.IOException;
 
-@SuppressWarnings("unused")
 public class MAPDigimon {
     
     private short type;
@@ -126,5 +125,53 @@ public class MAPDigimon {
 
     public short getType() {
         return type;
+    }
+    
+    public String asCSV() {
+        StringBuilder sb = new StringBuilder();
+        
+        sb.append(type + ",");
+        sb.append(unknown1 + ",");
+        sb.append(positionX + ",");
+        sb.append(positionY + ",");
+        sb.append(positionZ + ",");
+        sb.append(rotationX + ",");
+        sb.append(rotationY + ",");
+        sb.append(rotationZ + ",");
+        sb.append(aiTrackingRange + ",");
+        sb.append(unknown2 + ",");
+        sb.append(scriptPointer + ",");
+        sb.append(unknown3 + ",");
+
+        sb.append(maxHP1 + ",");
+        sb.append(maxMP1 + ",");
+        sb.append(maxHP2 + ",");
+        sb.append(maxMP2 + ",");
+        sb.append(offense + ",");
+        sb.append(defense + ",");
+        sb.append(speed + ",");
+        sb.append(brains + ",");
+        
+        sb.append(bits + ",");
+        sb.append(unknown4 + ",");
+        sb.append(unknown5 + ",");
+        
+
+        sb.append(move1 + ",");
+        sb.append(move2 + ",");
+        sb.append(move3 + ",");
+        sb.append(move4 + ",");
+
+        sb.append(unknown6 + ",");
+        sb.append(unknown7 + ",");
+        sb.append(unknown8 + ",");
+        sb.append(unknown9 + ",");
+        sb.append(unknown10+ ",");
+        sb.append(unknown11+ ",");
+        sb.append(unknown12+ ",");
+
+        sb.append(numberAISections);
+        
+        return sb.toString();
     }
 }

@@ -13,7 +13,7 @@ public class MAPElements {
     private short[] unknown2 = new short[10];
     
     private short numberDigimon;
-    private MAPDigimon[] digimon;
+    private MAPDigimon[] digimon = new MAPDigimon[0];
     
     public MAPElements(MAPFile file) throws IOException {
         for (int i = 0; i < 10; i++)
@@ -41,5 +41,9 @@ public class MAPElements {
         else
             System.out.println(file.getName() + " is malformatted, as it claims to contain more than 8 Digimon.");
         
+    }
+    
+    public MAPDigimon[] getDigimon() {
+        return digimon;
     }
 }
