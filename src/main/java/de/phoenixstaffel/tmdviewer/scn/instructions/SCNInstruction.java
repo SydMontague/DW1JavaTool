@@ -1,17 +1,15 @@
 package de.phoenixstaffel.tmdviewer.scn.instructions;
 
 import java.io.IOException;
-import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
 public interface SCNInstruction {
-    
+
     public static SCNInstruction craft(byte firstByte, SCNFile file, long end) throws IOException {
         Instruction instr = Instruction.get(firstByte);
-        
-        // System.out.println(instr);
+
         try {
             try {
                 return instr.getInstruction().getConstructor(SCNFile.class, long.class).newInstance(file, end);
@@ -20,16 +18,17 @@ public interface SCNInstruction {
                 return instr.getInstruction().getConstructor(SCNFile.class).newInstance(file);
             }
         }
-        catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
+        catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
+                | NoSuchMethodException | SecurityException e) {
             System.out.println(instr + " has a malformated constructor! " + file.getChannel().position());
             e.printStackTrace();
             return null;
         }
-        
+
     }
-    
+
     enum Instruction {
-        
+
         SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class),
         UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), // TODO
         UNKNOWN13((byte) 0x13, SCNInstructionUnknown13.class), // TODO
@@ -115,29 +114,33 @@ public interface SCNInstruction {
         SET_SCRIPT((byte) 0xFB, SCNInstructionSetScript.class),
         END_SECTION((byte) 0xFE, SCNInstructionEndSection.class),
         GARBAGE((byte) 0xFF, SCNInstructionGarbage.class);
-        
+
         private final byte value;
         private final Class<? extends SCNInstruction> instruction;
-        
+
         private Instruction(byte value, Class<? extends SCNInstruction> clazz) {
             this.value = value;
-            this.instruction = clazz;
+            instruction = clazz;
         }
-        
+
         public byte getValue() {
             return value;
         }
-        
+
         public static Instruction get(byte value) {
             for (Instruction i : values())
                 if (i.getValue() == value)
                     return i;
-            
-            throw new UnsupportedOperationException("No instruction for " + Integer.toHexString(Byte.toUnsignedInt(value)) + " found.");
+                
+            throw new UnsupportedOperationException(
+                    "No instruction for " + Integer.toHexString(Byte.toUnsignedInt(value)) + " found.");
         }
-        
+
         public Class<? extends SCNInstruction> getInstruction() {
             return instruction;
         }
     }
+    
+    public String getCode();
+    // public default String getCode() {return "";};
 }
