@@ -75,9 +75,9 @@ public class SCNInstructionIf implements SCNInstruction {
                 case 0x0000:
                     return NONE;
                 case 0x0040:
-                    return OR;
-                case 0x0080:
                     return AND;
+                case 0x0080:
+                    return OR;
                 default:
                     throw new UnsupportedOperationException(
                             "Unknown ComperatorLink found: " + Integer.toHexString(value));
