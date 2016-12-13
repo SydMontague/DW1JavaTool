@@ -43,10 +43,10 @@ public class MAPDigimon {
     private short move3;
     private short move4;
     
-    private short unknown6;
-    private short unknown7;
-    private short unknown8;
-    private short unknown9;
+    private short move1Chance;
+    private short move2Chance;
+    private short move3Chance;
+    private short move4Chance;
     
     private short unknown10;
     private short unknown11;
@@ -99,10 +99,10 @@ public class MAPDigimon {
         move3 = file.readShort();
         move4 = file.readShort();
         
-        unknown6 = file.readShort();
-        unknown7 = file.readShort();
-        unknown8 = file.readShort();
-        unknown9 = file.readShort();
+        move1Chance = file.readShort();
+        move2Chance = file.readShort();
+        move3Chance = file.readShort();
+        move4Chance = file.readShort();
         
         unknown10 = file.readShort();
         unknown11 = file.readShort();
@@ -162,10 +162,10 @@ public class MAPDigimon {
         sb.append(move3 + ",");
         sb.append(move4 + ",");
 
-        sb.append(unknown6 + ",");
-        sb.append(unknown7 + ",");
-        sb.append(unknown8 + ",");
-        sb.append(unknown9 + ",");
+        sb.append(move1Chance + ",");
+        sb.append(move2Chance + ",");
+        sb.append(move3Chance + ",");
+        sb.append(move4Chance + ",");
         sb.append(unknown10+ ",");
         sb.append(unknown11+ ",");
         sb.append(unknown12+ ",");

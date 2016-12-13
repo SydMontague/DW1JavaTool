@@ -20,7 +20,8 @@ public class MAPSetup {
     private final short zoom;
     private final short spriteScale; // ?
     
-    private final int[] unknown = new int[8];
+    private final int[] likeAreaTypes = new int[4];
+    private final int[] dislikeAreaTypes = new int[4];
     
     private final int width;
     private final int height;
@@ -42,8 +43,11 @@ public class MAPSetup {
         zoom = file.readShort();
         spriteScale = file.readShort();
         
-        for (int i = 0; i < unknown.length; i++)
-            unknown[i] = file.readInt();
+        for (int i = 0; i < likeAreaTypes.length; i++)
+            likeAreaTypes[i] = file.readInt();
+        
+        for (int i = 0; i < dislikeAreaTypes.length; i++)
+            dislikeAreaTypes[i] = file.readInt();
         
         width = file.readInt();
         height = file.readInt();
@@ -80,6 +84,26 @@ public class MAPSetup {
     
     public int[] getTiles() {
         return tiles;
+    }
+    
+    public int[] getLikeTypes() {
+        return likeAreaTypes;
+    }
+    
+    public int[] getDislikeTypes() {
+        return dislikeAreaTypes;
+    }
+    
+    public int getUnknown1() {
+        return unknown1;
+    }
+    
+    public int getUnknown2() {
+        return unknown2;
+    }
+    
+    public int getUnknown3() {
+        return unknown3;
     }
     
     class PositionInt {
