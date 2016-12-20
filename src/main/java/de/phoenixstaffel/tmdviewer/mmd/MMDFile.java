@@ -1,14 +1,9 @@
 package de.phoenixstaffel.tmdviewer.mmd;
 
-import java.awt.font.NumericShaper;
 import java.io.File;
 import java.io.IOException;
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.swing.text.NumberFormatter;
 
 import de.phoenixstaffel.tmdviewer.GameFile;
 import de.phoenixstaffel.tmdviewer.tmd.TMDFile;

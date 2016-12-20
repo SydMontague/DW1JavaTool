@@ -95,7 +95,7 @@ public class TIMFile extends GameFile {
     }
     
     public void save(File file, int palette) {
-        if(file.isDirectory())
+        if (file.isDirectory())
             file = new File(file, getName() + palette + ".png");
         
         BufferedImage image = new BufferedImage(width * 16 / type.getBPP(), height, BufferedImage.TYPE_INT_ARGB);
@@ -113,39 +113,38 @@ public class TIMFile extends GameFile {
     }
     
     public void saveAsTIM() {
-        try {
-            File f = new File("output/" + getName() + ".TIM");
-            // if(!f.exists())
-            // f.createNewFile();
+        File f = new File("output/" + getName() + ".TIM");
+        //if (!f.exists())
+        //    f.createNewFile();
+
+        ByteBuffer buff = ByteBuffer.allocate(8 * 4 + palettes.length * paletteColors * 2 + imageData.length);
+        
+        buff.putInt(magic);
+        buff.putInt((hasCLUT ? 0x00000008 : 0x00) | type.ordinal());
+        
+        if (hasCLUT) {
+            buff.putInt(sizeCLUT);
+            buff.putShort(paletteOrgX);
+            buff.putShort(paletteOrgY);
+            buff.putShort(paletteColors);
+            buff.putShort(numberPalettes);
             
-            FileChannel writer = FileChannel.open(f.toPath(), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
-            ByteBuffer buff = ByteBuffer.allocate(8 * 4 + palettes.length * paletteColors * 2 + imageData.length);
-            
-            buff.putInt(magic);
-            buff.putInt((hasCLUT ? 0x00000008 : 0x00) | type.ordinal());
-            
-            if (hasCLUT) {
-                buff.putInt(sizeCLUT);
-                buff.putShort(paletteOrgX);
-                buff.putShort(paletteOrgY);
-                buff.putShort(paletteColors);
-                buff.putShort(numberPalettes);
-                
-                for (TIMPalette palette : palettes)
-                    for (TIMColor color : palette.getColors())
-                        buff.putShort(color.getRawValue());
-            }
-            
-            buff.putInt(sizePixelData);
-            buff.putShort(imageOrgX);
-            buff.putShort(imageOrgY);
-            buff.putShort(width);
-            buff.putShort(height);
-            buff.put(imageData);
-            
-            buff.flip();
+            for (TIMPalette palette : palettes)
+                for (TIMColor color : palette.getColors())
+                    buff.putShort(color.getRawValue());
+        }
+        
+        buff.putInt(sizePixelData);
+        buff.putShort(imageOrgX);
+        buff.putShort(imageOrgY);
+        buff.putShort(width);
+        buff.putShort(height);
+        buff.put(imageData);
+        
+        buff.flip();
+        
+        try (FileChannel writer = FileChannel.open(f.toPath(), StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
             writer.write(buff);
-            writer.close();
         }
         catch (IOException e) {
             e.printStackTrace();
@@ -175,14 +174,14 @@ public class TIMFile extends GameFile {
             case EIGHT_BIT_PALETTE:
                 return getARGBfromCLUT(imageData[y * getWidth() + x], palette);
             case REAL_COLOR:
-                short val = (short) ((imageData[index * 2] << 8) + imageData[index * 2 + 1]);
+                short val = (short) ((imageData[index * 2] << 8) + (imageData[index * 2 + 1] & 0xFF));
                 return new TIMColor(val).asARBG();
             case TRUE_COLOR:
                 byte red = imageData[index * 3];
                 byte green = imageData[index * 3 + 1];
                 byte blue = imageData[index * 3 + 2];
                 return red << 16 + green << 8 + blue;
-
+            
             default:
                 throw new UnsupportedOperationException("The given TIM image has an unknown and unsupported type!");
         }
@@ -194,11 +193,11 @@ public class TIMFile extends GameFile {
                 return width * 4;
             case EIGHT_BIT_PALETTE:
                 return width * 2;
-            default:
-            case REAL_COLOR:
-                return width;
             case TRUE_COLOR:
                 return (int) (width / 1.5);
+            case REAL_COLOR:
+            default:
+                return width;
         }
     }
     
@@ -218,7 +217,7 @@ public class TIMFile extends GameFile {
                 int color = getARGBColorAt(x, y, palette);
                 buffer.put((byte) ((color & 0x00FF0000) >> 16));
                 buffer.put((byte) ((color & 0x0000FF00) >> 8));
-                buffer.put((byte) ((color & 0x000000FF) >> 0));
+                buffer.put((byte) ((color & 0x000000FF)));
                 buffer.put((byte) ((color & 0xFF000000) >> 24));
             }
         

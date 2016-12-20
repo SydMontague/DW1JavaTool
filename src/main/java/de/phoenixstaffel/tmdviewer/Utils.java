@@ -137,7 +137,7 @@ public class Utils {
             case 0xF308: return "<LOST MOVE>";
             
             default: 
-                System.out.println("k: " + value);
+                System.out.println("Unknown Character: " + value);
                 return "#";
             
         }

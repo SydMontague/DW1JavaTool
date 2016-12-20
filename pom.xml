@@ -18,20 +18,20 @@
     <dependency>
       <groupId>org.lwjgl</groupId>
       <artifactId>lwjgl</artifactId>
-      <version>3.0.1-SNAPSHOT</version>
+      <version>3.0.0</version>
     </dependency>
     <dependency>
       <groupId>org.lwjgl</groupId>
       <artifactId>lwjgl-platform</artifactId>
-      <version>3.0.1-SNAPSHOT</version>
+      <version>3.0.0</version>
       <classifier>natives-windows</classifier>
-    </dependency>
-    <dependency>
+    </dependency><!-- 
+        <dependency>
       <groupId>org.lwjgl</groupId>
       <artifactId>lwjgl-platform</artifactId>
-      <version>3.0.1-SNAPSHOT</version>
+      <version>3.0.0</version>
       <classifier>natives-linux</classifier>
-    </dependency>
+    </dependency>-->
   </dependencies>
 
   <build>

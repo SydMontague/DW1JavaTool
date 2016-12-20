@@ -20,7 +20,7 @@ public class TIMColor {
         alpha = (value & 0x8000) != 0;
         blue = (byte) ((value & 0b0111110000000000) >> 10);
         green = (byte) ((value & 0b0000001111100000) >> 5);
-        red = (byte) ((value & 0b0000000000011111) >> 0);
+        red = (byte) (value & 0b0000000000011111);
     }
     
     public int asARBG() {
@@ -31,11 +31,11 @@ public class TIMColor {
             return 0xFF000000; // non-transparent black, per definition
             
         int a = alpha ? 0xFF : 0xFF; //supposed to be 0x80 : 0xFF, but the game seems to only use alpha bit = 1
-        int r = (red * 8);
-        int g = (green * 8);
-        int b = (blue * 8);
+        int r = red * 8;
+        int g = green * 8;
+        int b = blue * 8;
         
-        return (a << 24) + (r << 16) + (g << 8) + (b << 0);
+        return (a << 24) + (r << 16) + (g << 8) + (b);
     }
     
     public Color asColor() {

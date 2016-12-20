@@ -7,6 +7,36 @@ import java.util.List;
 
 import de.phoenixstaffel.tmdviewer.GameFile;
 
+/*
+ * 
+ * VAB Header
+ * ID
+ * Version
+ * VAB ID
+ * VAB Size
+ * Reserved Space
+ * Number of Programs
+ * Number of Tones
+ * Number of VAGS (Samples)
+ * Master Volume
+ * Master Pan
+ * Bank Attributes 1
+ * Bank Attributes 2
+ * Reserved Space
+ * Program Table
+ * Tone Attribute Table
+ * Vag Pointer Table
+ * VAG Sizes
+ * Instrument
+ * 
+ * VAB is basically telling the samples (the vags) what to do. like which pitch, which tone and stuff like that
+ * VAG on the other hand is pretty close to WAV
+ * 
+ * it's storing samples in a raw, headerless format
+ * the SEQ format is kinda funny really
+ * 
+ * it's basically really a sequence of "press note" "release note"
+ */
 public class VHBFile extends GameFile {
     
     private int id;
@@ -33,14 +63,14 @@ public class VHBFile extends GameFile {
         super(file);
         
         load();
-
+        
         System.out.println("Finished");
     }
     
     private void load() throws IOException {
         
         while ((id = readInt()) != 0x56414270);
-
+        
         version = readInt();
         vabID = readInt();
         waveformSize = readInt();

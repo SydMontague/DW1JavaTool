@@ -101,7 +101,7 @@ public class TMDViewer {
         setActiveModel(files[i]);
         
         glRotatef(180f, 1, 0, 0);
-        while (glfwWindowShouldClose(window)) {
+        while (!glfwWindowShouldClose(window)) {
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             
             glRotatef(1f, 1, -0f, 0);
@@ -109,7 +109,6 @@ public class TMDViewer {
             model.render();
             
             glfwSwapBuffers(window);
-            
             glfwPollEvents();
         }
     }
@@ -146,7 +145,7 @@ public class TMDViewer {
         
         glfwSetErrorCallback(errorCallback = GLFWErrorCallback.createPrint(System.err));
         
-        if (glfwInit())
+        if (!glfwInit())
             throw new IllegalStateException("Unable to initialize GLFW");
         
         glfwWindowHint(GLFW_VISIBLE, GL_TRUE);

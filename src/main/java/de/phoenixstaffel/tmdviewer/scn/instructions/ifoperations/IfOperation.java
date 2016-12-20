@@ -37,11 +37,11 @@ public interface IfOperation {
         COMPARE_MONEY((short) 37, CompareMoneyInstruction.class);
         
         private final short value;
-        private final Class<? extends IfOperation> instruction;
+        private final Class<? extends IfOperation> operation;
         
         private Instruction(short value, Class<? extends IfOperation> clazz) {
             this.value = value;
-            instruction = clazz;
+            operation = clazz;
         }
         
         public short getValue() {
@@ -58,7 +58,7 @@ public interface IfOperation {
         }
         
         public Class<? extends IfOperation> getInstruction() {
-            return instruction;
+            return operation;
         }
     }
     
