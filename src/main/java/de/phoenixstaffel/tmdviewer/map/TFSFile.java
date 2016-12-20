@@ -63,6 +63,28 @@ public class TFSFile extends GameFile {
         }
     }
     
+    public void saveImageWrong(File file) {
+        BufferedImage image = new BufferedImage(width * 128, height * 128, BufferedImage.TYPE_4BYTE_ABGR);
+        
+        int imageCount = 0;
+        for (int id = 0; id < colors.length; id++) {
+            for (TFSImage i : images) {
+                for (int x = 0; x < 128; x++)
+                    for (int y = 0; y < 128; y++) {
+                        image.setRGB(x + 128 * (imageCount % width), y + 128 * (imageCount / width), colors[id][Byte.toUnsignedInt(i.getPixel(x, y))].asARBG());
+                        
+                    }
+                imageCount++;
+            }
+            try {
+                ImageIO.write(image, "PNG", new File(file, getName() + "." + id + ".PNG"));
+            }
+            catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
     public short getPaletteCount() {
         return paletteCount;
     }
