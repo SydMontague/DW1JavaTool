@@ -9,8 +9,8 @@ public class MAPElements {
     private short[] spawnY = new short[10];
     private short[] rotation = new short[10];
     
-    private short[] unknown1 = new short[10];
-    private short[] unknown2 = new short[10];
+    private short[] warpTargetMap = new short[10];
+    private short[] warpTargetPoint = new short[10];
     
     private short numberDigimon;
     private MAPDigimon[] digimon = new MAPDigimon[0];
@@ -25,9 +25,9 @@ public class MAPElements {
         for (int i = 0; i < 10; i++)
             rotation[i] = file.readShort();
         for (int i = 0; i < 10; i++)
-            unknown1[i] = file.readShort();
+            warpTargetMap[i] = file.readShort();
         for (int i = 0; i < 10; i++)
-            unknown2[i] = file.readShort();
+            warpTargetPoint[i] = file.readShort();
         
         numberDigimon = file.readShort();
         

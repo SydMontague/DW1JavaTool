@@ -60,7 +60,7 @@ public interface SCNInstruction {
         GIVE_CARD((byte) 0x2F, SCNInstructionGiveCard.class),
         TAKE_CARD((byte) 0x30, SCNInstructionTakeCard.class),
         SET_MERIT((byte) 0x31, SCNInstructionSetMerit.class),
-        ADD_MERIT((byte) 0x32, SCNInstructionSetMerit.class),
+        ADD_MERIT((byte) 0x32, SCNInstructionAddMerit.class),
         // 33 sets merit to 0? Not very useful...
         SET_STATS((byte) 0x34, SCNInstructionSetStats.class),
         ADD_STATS((byte) 0x35, SCNInstructionAddStats.class),
@@ -72,7 +72,7 @@ public interface SCNInstruction {
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),
         CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class), // TODO does weird shit
-        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class), // TODO nothing visible happens, makes screen properly visible after evolution?
+        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class), // TODO nothing visible happens, makes screen properly visible after evolution? wait for animation?
         WARP_TO((byte) 0x4B, SCNInstructionWarpTo.class),
         LOOK_AT((byte) 0x4C, SCNInstructionLookAt.class),
         SET_ROTATION((byte) 0x4D, SCNInstructionSetRotation.class),

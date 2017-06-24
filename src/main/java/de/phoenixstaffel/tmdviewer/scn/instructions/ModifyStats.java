@@ -12,6 +12,7 @@ public enum ModifyStats {
     TIREDNESS(8),
     HAPPINESS(9),
     DISCIPLINE(10),
+    ENERGY(11),
     VIRUS(12),
     LIFETIME(13),
     MERIT(14),
@@ -21,7 +22,8 @@ public enum ModifyStats {
     TOURNAMENT_WINS(18),
     TOURNAMENTS_LOST(19),
     WEIGHT(20),
-    TAMER_LEVEL(21);
+    TAMER_LEVEL(21),
+    LIVES(22);
 
     private int index;
 
