@@ -34,8 +34,15 @@ public class SCNScript {
             
         }
         
-        while (file.getChannel().position() < end)
-            instructionList.put(file.getChannel().position() - start, SCNInstruction.craft(file.readByte(), file, end));
+        while (file.getChannel().position() < end) {
+            long lstart = file.getChannel().position() - start;
+            byte b = file.readByte();
+            
+            SCNInstruction i = SCNInstruction.craft(b, file, end);
+            if(b == SCNInstruction.Instruction.GARBAGE.getValue())
+                return;
+            instructionList.put(lstart, i);
+        }
     }
     
     @Override

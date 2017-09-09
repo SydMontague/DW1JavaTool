@@ -27,6 +27,6 @@ public class SCNInstructionUnknown6B implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "unknownB6 " + values.size();
+        return "unknown6B " + values.size();
     }
 }

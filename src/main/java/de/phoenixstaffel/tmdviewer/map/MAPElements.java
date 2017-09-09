@@ -46,4 +46,8 @@ public class MAPElements {
     public MAPDigimon[] getDigimon() {
         return digimon;
     }
+    
+    public short[] getWarpTargetMap() {
+        return warpTargetMap;
+    }
 }
