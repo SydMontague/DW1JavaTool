@@ -72,7 +72,7 @@ public interface SCNInstruction {
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),
         CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class), // TODO does weird shit
-        UNKNOWN4A((byte) 0x4A, SCNInstructionUnknown4A.class), // TODO nothing visible happens, makes screen properly visible after evolution? wait for animation?
+        WAIT_FOR_ENTITY((byte) 0x4A, SCNInstructionWaitForEntity.class), // TODO nothing visible happens, makes screen properly visible after evolution? wait for animation?
         WARP_TO((byte) 0x4B, SCNInstructionWarpTo.class),
         LOOK_AT((byte) 0x4C, SCNInstructionLookAt.class),
         SET_ROTATION((byte) 0x4D, SCNInstructionSetRotation.class),

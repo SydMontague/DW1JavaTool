@@ -9,32 +9,26 @@ public class SCNInstructionSpawnChest implements SCNInstruction {
     private static final byte FIRST = 0x75;
     
     private byte id;
-    private byte unknown1; // TODO
     
-    private byte x;
+    private short x;
     private short empty;
-    
-    private byte unknown2; // TODO
-    private byte y;
+    private short y;
     
     private short rotation;
     private short trigger;
     
     public SCNInstructionSpawnChest(SCNFile file) throws IOException {
         id = file.readByte();
-        unknown1 = file.readByte();
-        x = file.readByte();
+        x = file.readShort();
         empty = file.readShort();
-        unknown2 = file.readByte();
-        y = file.readByte();
+        y = file.readShort();
         rotation = file.readShort();
         trigger = file.readShort();
     }
     
     @Override
     public String getCode() {
-        return "spawnChest " + id + " " + unknown1 + " " + x + " " + empty + " " + unknown2 + " " + y + " " + rotation
-                + " " + trigger;
+        return "spawnChest " + id + " " + x + " " + empty + " " + y + " " + rotation + " " + trigger;
     }
     
 }
