@@ -30,18 +30,22 @@ public class TIMColor {
         if (raw == 0x8000)
             return 0xFF000000; // non-transparent black, per definition
             
-        int a = alpha ? 0xFF : 0xFF; //supposed to be 0x80 : 0xFF, but the game seems to only use alpha bit = 1
-        int r = red * 8;
-        int g = green * 8;
-        int b = blue * 8;
+        int a = alpha ? 0x80 : 0xFF; 
+        int b = (blue << 3) + (blue >> 2);
+        int r = (red << 3) + (red >> 2);
+        int g = (green << 3) + (green >> 2);
+
+        int outColor = 0;
+        outColor |= (a << 24) & 0xFF000000;
+        outColor |= (r << 16) & 0x00FF0000;
+        outColor |= (g << 8) & 0x0000FF00;
+        outColor |= (b << 0) & 0x000000FF;
         
-        return (a << 24) + (r << 16) + (g << 8) + (b);
+        return outColor;
     }
     
     public Color asColor() {
-        int argb = asARBG();
-        
-        return new Color(argb & 0x00FF0000, argb & 0x0000FF00, argb & 0x000000FF, argb & 0xFF000000);
+        return new Color(asARBG(), true);
     }
     
     public short getRawValue() {

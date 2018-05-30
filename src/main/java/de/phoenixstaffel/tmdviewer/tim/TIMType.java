@@ -22,10 +22,9 @@ enum TIMType {
                 return REAL_COLOR;
             case 0x03:
                 return TRUE_COLOR;
-            default: //invalid type
+            default: 
+                throw new IllegalArgumentException("Illegal TIMType value given: " + value);
         }
-        
-        return null;
     }
     
     public int getBPP() {

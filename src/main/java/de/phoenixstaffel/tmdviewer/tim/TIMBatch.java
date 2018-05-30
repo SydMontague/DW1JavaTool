@@ -37,4 +37,10 @@ public class TIMBatch extends GameFile {
                 file.save(new File("output/batch"), i);
     }
     
+    public void saveAsTIM() {
+        for (TIMFile file : tims)
+            for (int i = 0; i < file.getPaletteCount(); i++)
+                file.saveAsTIM();
+    }
+    
 }

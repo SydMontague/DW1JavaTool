@@ -4,6 +4,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.file.StandardOpenOption;
 
@@ -118,6 +119,7 @@ public class TIMFile extends GameFile {
         //    f.createNewFile();
 
         ByteBuffer buff = ByteBuffer.allocate(8 * 4 + palettes.length * paletteColors * 2 + imageData.length);
+        buff.order(ByteOrder.LITTLE_ENDIAN);
         
         buff.putInt(magic);
         buff.putInt((hasCLUT ? 0x00000008 : 0x00) | type.ordinal());
