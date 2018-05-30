@@ -43,7 +43,7 @@ public class TMDPrimitive {
         return obj;
     }
     
-    public TMDPrimitivePacket craftPacket(TMDFile parent) throws IOException {
+    private TMDPrimitivePacket craftPacket(TMDFile parent) throws IOException {
         return new TMDPrimitivePacket(parent, this);
     }
     
@@ -53,5 +53,9 @@ public class TMDPrimitive {
     
     public int getSize() {
         return ilen * 4 + 4;
+    }
+
+    public TMDPrimitivePacket getPacket() {
+        return content;
     }
 }

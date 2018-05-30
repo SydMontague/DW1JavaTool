@@ -74,4 +74,17 @@ public class TMDFile extends GameFile {
     public int getObjectCount() {
         return numObj;
     }
+    
+    public String toObj() {
+        StringBuilder builder = new StringBuilder();
+        
+        int i = 0;
+        for(TMDObject o : objects) {
+            builder.append("o object_" + i++).append("\n");
+            builder.append(o.toObj());
+        }
+        
+        
+        return builder.toString();
+    }
 }

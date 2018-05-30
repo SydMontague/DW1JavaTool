@@ -79,4 +79,50 @@ public class TMDObject {
         
         return size;
     }
+
+    public String toObj() {
+        StringBuilder builder = new StringBuilder();
+        
+        for(TMDVertex v : vertices)
+            builder.append("v " + v.getX() + " " + v.getY() + " " + v.getZ()).append("\n");
+        for(TMDNormal vn : normals)
+            builder.append("vn " + vn.getX() + " " + vn.getY() + " " + vn.getZ()).append("\n");
+        
+        for(TMDPrimitive prim : primitives) {
+            TMDPrimitivePacket packet = prim.getPacket();
+            
+            for(int i = 0; i < packet.getUVCount(); i++)
+                builder.append("vt " + (packet.getUV(i).getU() / 256f) + " " + (packet.getUV(i).getW() / 128f)).append("\n");
+        }
+
+        int vtCount = 0;
+        for(TMDPrimitive prim : primitives) {
+            TMDPrimitivePacket packet = prim.getPacket();
+            
+            builder.append("f");
+            
+            for(int j = 0; j < packet.getVertexCount(); j++) {
+                int i = j;
+                
+                //ugh, vertex order
+                if(packet.getVertexCount() == 4)
+                    if(j == 2)
+                        i = 3;
+                    else if(j == 3)
+                        i = 2;
+                
+                int vertex = 1 + packet.getVertexId(i);
+                int normal = 1 + (i < packet.getNormalCount() ? packet.getNormalId(i) : packet.getNormalId(packet.getNormalCount()));
+                int uv = packet.isTexturesEnabled() ? 1 + vtCount++ : -1;
+                
+                if(uv != -1)
+                    builder.append(" " + vertex + "/" + uv + "/" + normal);
+                else
+                    builder.append(" " + vertex + "//" + normal);
+            }
+            builder.append("\n");
+        }
+        
+        return builder.toString();
+    }
 }

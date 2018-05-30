@@ -26,4 +26,17 @@ public class TMDUV {
     public void render() {
         glTexCoord2f((uvx) / TMDViewer.IMAGE_SIZE_X, (uvy) / TMDViewer.IMAGE_SIZE_Y);
     }
+    
+    public short getU() {
+        return uvx;
+    }
+    
+    public short getW() {
+        return uvy;
+    }
+    
+    @Override
+    public String toString() {
+        return uvx + " " + uvy;
+    }
 }

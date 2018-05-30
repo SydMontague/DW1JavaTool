@@ -12,9 +12,9 @@ public class TMDNormal {
         }
     };
     
-    private short normalX;
-    private short normalY;
-    private short normalZ;
+    private float normalX;
+    private float normalY;
+    private float normalZ;
     private short pad;
     
     protected TMDNormal() {
@@ -25,18 +25,30 @@ public class TMDNormal {
     }
     
     public TMDNormal(TMDFile parent) throws IOException {
-        normalX = parent.readShort();
-        normalY = parent.readShort();
-        normalZ = parent.readShort();
+        normalX = parent.readShort() / 4096.f;
+        normalY = parent.readShort() / 4096.f;
+        normalZ = parent.readShort() / 4096.f;
         pad = parent.readShort();
     }
     
     public void render() {
-        glNormal3f(normalX / 100f, normalY / 100f, normalZ / 100f);
+        glNormal3f(normalX, normalY, normalZ);
     }
     
     @Override
     public String toString() {
         return "X: " + normalX + " Y: " + normalY + " Z: " + normalZ + " Pad: " + pad;
+    }
+    
+    public float getX() {
+        return normalX;
+    }
+    
+    public float getY() {
+        return normalY;
+    }
+    
+    public float getZ() {
+        return normalZ;
     }
 }

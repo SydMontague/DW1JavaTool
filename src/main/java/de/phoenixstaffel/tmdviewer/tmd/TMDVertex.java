@@ -41,4 +41,16 @@ public class TMDVertex {
     public String toString() {
         return "X: " + locationX + " Y: " + locationY + " Z: " + locationZ + " Pad: " + pad;
     }
+    
+    public short getX() {
+        return locationX;
+    }
+    
+    public short getY() {
+        return locationY;
+    }
+    
+    public short getZ() {
+        return locationZ;
+    }
 }

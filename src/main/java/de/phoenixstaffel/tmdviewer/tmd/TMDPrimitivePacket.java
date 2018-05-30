@@ -5,7 +5,6 @@ import static org.lwjgl.opengl.GL11.GL_QUAD_STRIP;
 import static org.lwjgl.opengl.GL11.GL_TRIANGLE_STRIP;
 import static org.lwjgl.opengl.GL11.glBegin;
 import static org.lwjgl.opengl.GL11.glEnd;
-import static org.lwjgl.opengl.GL11.glColor3f;
 
 import java.io.IOException;
 
@@ -119,9 +118,6 @@ public class TMDPrimitivePacket {
         for (int i = 0; i < lenght % 4; i++) {
             parent.readByte();
         }
-//        
-        //System.out.println(tsb + " " + ((cba & 0b0111111111000000) >> 6) + " " + ((cba & 0b0000000000111111) >> 0) + " " + cba);
-        //        System.out.println((0 >> 4) + (128 << 6));
     }
     
     public boolean isLightSourceCalculationEnabled() {
@@ -196,8 +192,22 @@ public class TMDPrimitivePacket {
         return primitive.getObj().getNormal(normals[normalIndex]);
     }
     
+    public int getNormalId(int normalIndex) {
+        if(normalIndex >= normals.length)
+            return -1;
+        
+        return normals[normalIndex];
+    }
+    
     public TMDVertex getVertex(int i) {
         return primitive.getObj().getVertex(vertices[i]);
+    }
+    
+    public int getVertexId(int vertexIndex) {
+        if(vertexIndex >= vertices.length)
+            return -1;
+        
+        return vertices[vertexIndex];
     }
     
     public TMDColor getColor(int colorIndex) {
