@@ -20,6 +20,6 @@ public class SCNInstructionEntityWalkToEntityWithCamera implements SCNInstructio
     
     @Override
     public String getCode() {
-        return "entityWalkToEntityWIthCamera " + Byte.toUnsignedInt(entity) + " " + (sprint == 0 ? "false" : "true") + " " + Byte.toUnsignedInt(target);
+        return "entityWalkToEntityWithCamera " + Byte.toUnsignedInt(entity) + " " + (sprint == 0 ? "false" : "true") + " " + Byte.toUnsignedInt(target);
     }
 }
