@@ -20,6 +20,6 @@ public class SCNInstructionStoreRandom implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "storeRandom " + target + " " + upperLimit;
+        return "storeRandom " + Byte.toUnsignedInt(target) + " " + upperLimit;
     }
 }

@@ -20,6 +20,6 @@ public class SCNInstructionMoveCameraToEntity implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "moveCameraToEntity " + entity + " " + speed;
+        return "moveCameraToEntity " + Byte.toUnsignedInt(entity) + " " + speed;
     }
 }

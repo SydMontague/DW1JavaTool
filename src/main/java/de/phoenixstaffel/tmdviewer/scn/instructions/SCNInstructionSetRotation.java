@@ -18,6 +18,6 @@ public class SCNInstructionSetRotation implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "entitySetRotation " + entity + " " + rotation;
+        return "entitySetRotation " + Byte.toUnsignedInt(entity) + " " + rotation;
     }
 }

@@ -15,6 +15,6 @@ public class SCNInstructionWaitForEntity implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "waitForEntity " + entityId;
+        return "waitForEntity " + Byte.toUnsignedInt(entityId);
     }
 }

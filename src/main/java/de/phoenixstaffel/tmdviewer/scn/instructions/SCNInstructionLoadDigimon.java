@@ -16,6 +16,6 @@ public class SCNInstructionLoadDigimon implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "loadDigimon " + digimonId;
+        return "loadDigimon " + Byte.toUnsignedInt(digimonId);
     }
 }

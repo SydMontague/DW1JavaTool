@@ -25,6 +25,6 @@ public class SCNInstructionMoveEntityToAxis implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "entityMoveToAxis " + entity + " " + position + " " + axis + " " + speed;
+        return "entityMoveToAxis " + Byte.toUnsignedInt(entity) + " " + position + " " + axis + " " + speed;
     }
 }

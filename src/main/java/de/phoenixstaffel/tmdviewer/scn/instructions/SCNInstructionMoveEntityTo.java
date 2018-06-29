@@ -22,6 +22,6 @@ public class SCNInstructionMoveEntityTo implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "entityMoveTo " + entity + " " + positionX + " " + positionY + " " + animationDuration;
+        return "entityMoveTo " + Byte.toUnsignedInt(entity) + " " + positionX + " " + positionY + " " + animationDuration;
     }
 }

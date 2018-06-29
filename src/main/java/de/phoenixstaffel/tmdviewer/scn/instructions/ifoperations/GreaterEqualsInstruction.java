@@ -18,6 +18,6 @@ public class GreaterEqualsInstruction implements IfOperation {
     
     @Override
     public String getCode() {
-        return "pstat(" + pstat + ") >= " + value;
+        return "pstat(" + Byte.toUnsignedInt(pstat) + ") >= " + value;
     }
 }

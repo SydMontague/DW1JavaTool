@@ -16,6 +16,6 @@ public class SCNInstructionUnloadEntity implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "unloadEntity " + entityId;
+        return "unloadEntity " + Byte.toUnsignedInt(entityId);
     }
 }

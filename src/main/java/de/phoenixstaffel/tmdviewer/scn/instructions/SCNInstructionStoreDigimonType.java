@@ -16,6 +16,6 @@ public class SCNInstructionStoreDigimonType implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "storeDigimonType " + pstat;
+        return "storeDigimonType " + Byte.toUnsignedInt(pstat);
     }
 }

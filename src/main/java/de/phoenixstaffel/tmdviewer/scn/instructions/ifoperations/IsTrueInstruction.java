@@ -8,14 +8,14 @@ import de.phoenixstaffel.tmdviewer.scn.SCNFile;
  * Checks whether a given trigger is true.
  */
 public class IsTrueInstruction implements IfOperation {
-    private short pstat;
+    private short triggerId;
     
     public IsTrueInstruction(SCNFile file) throws IOException {
-        pstat = file.readShort();
+        triggerId = file.readShort();
     }
     
     @Override
     public String getCode() {
-        return "trigger(" + pstat + ") == true";
+        return "trigger(" + Short.toUnsignedInt(triggerId) + ") == true";
     }
 }

@@ -20,6 +20,6 @@ public class SCNInstructionLookAt implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "entityLookAtEntity " + entity + " " + target;
+        return "entityLookAtEntity " + Byte.toUnsignedInt(entity) + " " + Byte.toUnsignedInt(target);
     }
 }

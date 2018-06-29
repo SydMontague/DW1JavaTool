@@ -23,6 +23,6 @@ public class SCNInstructionStoreDigimonTypus implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "storeDigimonValue " + value + " " + pstat;
+        return "storeDigimonValue " + value + " " + Byte.toUnsignedInt(pstat);
     }
 }

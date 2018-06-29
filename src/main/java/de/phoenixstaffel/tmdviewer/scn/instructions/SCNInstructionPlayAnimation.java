@@ -20,6 +20,6 @@ public class SCNInstructionPlayAnimation implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "playAnimation " + entity + " " + animation;
+        return "playAnimation " + Byte.toUnsignedInt(entity) + " " + animation;
     }
 }

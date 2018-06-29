@@ -25,6 +25,6 @@ public class SCNInstructionMoveEntityToAxisWithCamera implements SCNInstruction 
     
     @Override
     public String getCode() {
-        return "entityMoveToAxisWithCamera " + entity + " " + position + " " + axis + " " + speed;
+        return "entityMoveToAxisWithCamera " + Byte.toUnsignedInt(entity) + " " + position + " " + axis + " " + speed;
     }
 }

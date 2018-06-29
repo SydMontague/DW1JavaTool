@@ -20,6 +20,6 @@ public class SCNInstructionAddPStat implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "addToPStat " + pstat + " " + value;
+        return "addToPStat " + Byte.toUnsignedInt(pstat) + " " + value;
     }
 }

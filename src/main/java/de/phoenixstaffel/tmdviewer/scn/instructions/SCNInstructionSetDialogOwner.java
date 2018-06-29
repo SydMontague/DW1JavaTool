@@ -16,6 +16,6 @@ public class SCNInstructionSetDialogOwner implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "setDialogOwner " + value;
+        return "setDialogOwner " + Byte.toUnsignedInt(value);
     }
 }

@@ -19,6 +19,6 @@ public class SCNInstructionDealMapDamage implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "dealDamage " + pstat;
+        return "dealDamage " + Byte.toUnsignedInt(pstat);
     }
 }

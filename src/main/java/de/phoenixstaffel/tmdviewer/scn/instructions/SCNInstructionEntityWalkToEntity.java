@@ -20,6 +20,6 @@ public class SCNInstructionEntityWalkToEntity implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "entityWalkToEntity " + entity + " " + (sprint == 0 ? "false" : "true") + " " + target;
+        return "entityWalkToEntity " + Byte.toUnsignedInt(entity) + " " + (sprint == 0 ? "false" : "true") + " " + Byte.toUnsignedInt(target);
     }
 }

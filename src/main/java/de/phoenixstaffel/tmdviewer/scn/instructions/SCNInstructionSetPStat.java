@@ -25,6 +25,6 @@ public class SCNInstructionSetPStat implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "setPStat " + pstat + " " + value;
+        return "setPStat " + Byte.toUnsignedInt(pstat) + " " + value;
     }
 }

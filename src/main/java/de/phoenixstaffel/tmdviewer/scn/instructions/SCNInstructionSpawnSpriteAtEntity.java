@@ -18,6 +18,6 @@ public class SCNInstructionSpawnSpriteAtEntity implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "spawnSpriteAtEntity " + entity + " " + sprite;
+        return "spawnSpriteAtEntity " + Byte.toUnsignedInt(entity) + " " + sprite;
     }
 }

@@ -20,6 +20,6 @@ public class SCNInstructionSetAutotalk implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "setAutotalk " + entity + " " + value;
+        return "setAutotalk " + Byte.toUnsignedInt(entity) + " " + value;
     }
 }

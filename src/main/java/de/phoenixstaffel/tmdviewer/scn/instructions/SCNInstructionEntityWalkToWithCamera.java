@@ -22,7 +22,7 @@ public class SCNInstructionEntityWalkToWithCamera implements SCNInstruction {
     
     @Override
     public String getCode() {
-        return "entityWalkToWithCamera " + entity + " " + positionX + " " + positionY + " "
+        return "entityWalkToWithCamera " + Byte.toUnsignedInt(entity) + " " + positionX + " " + positionY + " "
                 + (sprint == 0 ? "false" : "true");
     }
 }

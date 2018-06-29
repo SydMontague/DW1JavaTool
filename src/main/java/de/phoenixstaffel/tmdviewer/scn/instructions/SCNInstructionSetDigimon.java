@@ -20,6 +20,6 @@ public class SCNInstructionSetDigimon implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "setDigimon " + Byte.toUnsignedInt(typeId) + " " + entityId + " " + autotalk;
+        return "setDigimon " + Byte.toUnsignedInt(typeId) + " " + Byte.toUnsignedInt(entityId) + " " + autotalk;
     }
 }
