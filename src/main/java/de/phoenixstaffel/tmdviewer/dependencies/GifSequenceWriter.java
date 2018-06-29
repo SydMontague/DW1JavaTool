@@ -21,6 +21,7 @@ public class GifSequenceWriter {
     protected ImageWriter gifWriter;
     protected ImageWriteParam imageWriteParam;
     protected IIOMetadata imageMetaData;
+    private ImageTypeSpecifier imageTypeSpecifier;
     
     /**
      * Creates a new GifSequenceWriter
@@ -36,7 +37,7 @@ public class GifSequenceWriter {
         // my method to create a writer
         gifWriter = getWriter();
         imageWriteParam = gifWriter.getDefaultWriteParam();
-        ImageTypeSpecifier imageTypeSpecifier = ImageTypeSpecifier.createFromBufferedImageType(imageType);
+        imageTypeSpecifier = ImageTypeSpecifier.createFromBufferedImageType(imageType);
         
         imageMetaData = gifWriter.getDefaultImageMetadata(imageTypeSpecifier, imageWriteParam);
         
@@ -75,6 +76,42 @@ public class GifSequenceWriter {
     }
     
     public void writeToSequence(RenderedImage img) throws IOException {
+        gifWriter.writeToSequence(new IIOImage(img, null, imageMetaData), imageWriteParam);
+    }
+    
+    public void writeToSequence(RenderedImage img, int delay) throws IOException {
+        imageMetaData = gifWriter.getDefaultImageMetadata(imageTypeSpecifier, imageWriteParam);
+        
+        String metaFormatName = imageMetaData.getNativeMetadataFormatName();
+        
+        IIOMetadataNode root = (IIOMetadataNode) imageMetaData.getAsTree(metaFormatName);
+        
+        IIOMetadataNode graphicsControlExtensionNode = getNode(root, "GraphicControlExtension");
+        
+        graphicsControlExtensionNode.setAttribute("disposalMethod", "restoreToPrevious");
+        graphicsControlExtensionNode.setAttribute("userInputFlag", "FALSE");
+        graphicsControlExtensionNode.setAttribute("transparentColorFlag", "FALSE");
+        graphicsControlExtensionNode.setAttribute("delayTime", Integer.toString(delay / 10));
+        graphicsControlExtensionNode.setAttribute("transparentColorIndex", "0");
+        
+        IIOMetadataNode commentsNode = getNode(root, "CommentExtensions");
+        commentsNode.setAttribute("CommentExtension", "Created by MAH");
+        
+        IIOMetadataNode appEntensionsNode = getNode(root, "ApplicationExtensions");
+        
+        IIOMetadataNode child = new IIOMetadataNode("ApplicationExtension");
+        
+        child.setAttribute("applicationID", "NETSCAPE");
+        child.setAttribute("authenticationCode", "2.0");
+        
+        int loop = 0;
+        
+        child.setUserObject(new byte[] { 0x1, (byte) (loop & 0xFF), (byte) ((loop >> 8) & 0xFF) });
+        appEntensionsNode.appendChild(child);
+        
+        imageMetaData.setFromTree(metaFormatName, root);
+        
+        
         gifWriter.writeToSequence(new IIOImage(img, null, imageMetaData), imageWriteParam);
     }
     
