@@ -8,14 +8,14 @@ import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 public class SCNInstructionStoreMapID implements SCNInstruction {
     private static final byte FIRST = 0x21;
 
-    private byte mapid;
+    private byte pstat;
 
     public SCNInstructionStoreMapID(SCNFile file) throws IOException {
-        mapid = file.readByte();
+        pstat = file.readByte();
     }
 
     @Override
     public String getCode() {
-        return "storeMapID " + mapid;
+        return "storeMapID " + pstat;
     }
 }

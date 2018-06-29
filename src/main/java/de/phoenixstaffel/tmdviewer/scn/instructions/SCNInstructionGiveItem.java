@@ -10,7 +10,7 @@ public class SCNInstructionGiveItem implements SCNInstruction {
     private byte empty;
 
     private byte itemId;
-    private short amount;
+    private byte amount;
 
     public SCNInstructionGiveItem(SCNFile file) throws IOException {
         empty = file.readByte();
