@@ -31,8 +31,8 @@ public interface SCNInstruction {
 
         SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class),
         UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), // TODO
-        UNKNOWN13((byte) 0x13, SCNInstructionUnknown13.class), // TODO
-        UNKNOWN15((byte) 0x15, SCNInstructionUnknown15.class), // TODO
+        JUMP_AND_LINK((byte) 0x13, SCNInstructionJumpAndLink.class),
+        JUMP_RETURN((byte) 0x15, SCNInstructionJumpReturn.class),
         JUMP((byte) 0x16, SCNInstructionJump.class),
         JUMP_TO_SCRIPT_SECTION((byte) 0x17, SCNInstructionJumpToScriptSection.class),
         SWITCH((byte) 0x18, SCNInstructionSwitch.class),
