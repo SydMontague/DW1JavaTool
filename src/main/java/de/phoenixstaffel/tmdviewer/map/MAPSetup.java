@@ -17,7 +17,7 @@ public class MAPSetup {
     @SuppressWarnings("unused")
     private final int unknown3;
     
-    private final short zoom;
+    private final short viewerZ;
     private final short spriteScale; // ?
     
     private final int[] likeAreaTypes = new int[4];
@@ -40,7 +40,7 @@ public class MAPSetup {
         unknown2 = file.readInt();
         unknown3 = file.readInt();
         
-        zoom = file.readShort();
+        viewerZ = file.readShort();
         spriteScale = file.readShort();
         
         for (int i = 0; i < likeAreaTypes.length; i++)
@@ -70,8 +70,8 @@ public class MAPSetup {
         return spriteScale;
     }
     
-    public short getZoom() {
-        return zoom;
+    public short getViewerZ() {
+        return viewerZ;
     }
     
     public int getWidth() {
@@ -106,7 +106,19 @@ public class MAPSetup {
         return unknown3;
     }
     
-    class PositionInt {
+    public LightSource getLight1() {
+        return lights[0];
+    }
+
+    public LightSource getLight2() {
+        return lights[1];
+    }
+    
+    public LightSource getLight3() {
+        return lights[2];
+    }
+    
+    public class PositionInt {
         private final int x;
         private final int y;
         private final int z;
@@ -130,7 +142,7 @@ public class MAPSetup {
         }
     }
     
-    class LightSource {
+    public class LightSource {
         private final PositionInt position;
         
         // lightsource R/G/B seems to ignore anything but the first byte

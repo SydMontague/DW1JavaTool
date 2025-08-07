@@ -5,19 +5,21 @@ import java.io.IOException;
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
 @SuppressWarnings("unused")
-public class SCNInstructionUnknown7A implements SCNInstruction {
+public class SCNInstructionCopyPStat implements SCNInstruction {
     private static final byte FIRST = 0x7A;
     private byte empty;
 
-    private short value;
+    private byte source;
+    private byte target;
 
-    public SCNInstructionUnknown7A(SCNFile file) throws IOException {
+    public SCNInstructionCopyPStat(SCNFile file) throws IOException {
         empty = file.readByte();
-        value = file.readShort();
+        source = file.readByte();
+        target = file.readByte();
     }
     
     @Override
     public String getCode() {
-        return "unknown7A " + empty + " " + value;
+        return "copyPStat " + source + " " + target;
     }
 }

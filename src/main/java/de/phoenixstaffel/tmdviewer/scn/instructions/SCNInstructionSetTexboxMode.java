@@ -5,19 +5,21 @@ import java.io.IOException;
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
 @SuppressWarnings("unused")
-public class SCNInstructionSetTexboxAutoclose implements SCNInstruction {
+public class SCNInstructionSetTexboxMode implements SCNInstruction {
     private static final byte FIRST = 0x68;
     private byte empty;
 
-    private short delay;
+    private byte mode;
+    private byte delay;
 
-    public SCNInstructionSetTexboxAutoclose(SCNFile file) throws IOException {
+    public SCNInstructionSetTexboxMode(SCNFile file) throws IOException {
         empty = file.readByte();
-        delay = file.readShort();
+        mode = file.readByte();
+        delay = file.readByte();
     }
 
     @Override
     public String getCode() {
-        return "setTextboxAutoclose " + delay;
+        return "setTextboxMode " + mode + " " + delay;
     }
 }

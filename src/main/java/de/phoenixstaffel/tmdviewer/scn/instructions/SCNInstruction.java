@@ -14,7 +14,7 @@ public interface SCNInstruction {
             try {
                 return instr.getInstruction().getConstructor(SCNFile.class, long.class).newInstance(file, end);
             }
-            catch (Exception e) {
+            catch (NoSuchMethodException e) {
                 return instr.getInstruction().getConstructor(SCNFile.class).newInstance(file);
             }
         }
@@ -30,8 +30,9 @@ public interface SCNInstruction {
     enum Instruction {
 
         SET_SELECTION((byte) 0x10, SCNInstructionSetSelection.class),
-        UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), // TODO
+        UNKNOWN12((byte) 0x12, SCNInstructionUnknown12.class), // Actually part of SET_SELECTION
         JUMP_AND_LINK((byte) 0x13, SCNInstructionJumpAndLink.class),
+        JUMP_AND_LINK_TO_FILE((byte) 0x14, SCNInstructionJumpAndLinkToFile.class),
         JUMP_RETURN((byte) 0x15, SCNInstructionJumpReturn.class),
         JUMP((byte) 0x16, SCNInstructionJump.class),
         JUMP_TO_SCRIPT_SECTION((byte) 0x17, SCNInstructionJumpToScriptSection.class),
@@ -72,7 +73,7 @@ public interface SCNInstruction {
         SET_DIGIMON((byte) 0x47, SCNInstructionSetDigimon.class),
         UNLOAD_ENTITY((byte) 0x48, SCNInstructionUnloadEntity.class),
         CALL_DIGIMON_ROUTINE((byte) 0x49, SCNInstructionCallDigimonSubroutine.class), // TODO does weird shit
-        WAIT_FOR_ENTITY((byte) 0x4A, SCNInstructionWaitForEntity.class), // TODO nothing visible happens, makes screen properly visible after evolution? wait for animation?
+        WAIT_FOR_ENTITY((byte) 0x4A, SCNInstructionWaitForEntity.class), 
         WARP_TO((byte) 0x4B, SCNInstructionWarpTo.class),
         LOOK_AT((byte) 0x4C, SCNInstructionLookAt.class),
         SET_ROTATION((byte) 0x4D, SCNInstructionSetRotation.class),
@@ -82,6 +83,7 @@ public interface SCNInstruction {
         ENTITY_WALK_TO_ENTITY((byte) 0x51, SCNInstructionEntityWalkToEntity.class),
         ENTITY_WALK_TO_WITH_CAMERA((byte) 0x52, SCNInstructionEntityWalkToWithCamera.class),
         ENTITY_WALK_TO_ENTITY_WITH_CAMERA((byte) 0x53, SCNInstructionEntityWalkToEntityWithCamera.class),
+        // TODO 0x54, it exists but isn't used
         SET_TEXTBOX_ORIGIN((byte) 0x55, SCNInstructionSetTextboxOrigin.class),
         PLAY_ANIMATION((byte) 0x56, SCNInstructionPlayAnimation.class),
         SET_OBJECT_VISIBILITY((byte) 0x57, SCNInstructionSetObjectVisibility.class),
@@ -92,7 +94,7 @@ public interface SCNInstruction {
         REMOVE_CONDITION((byte) 0x65, SCNInstructionRemoveCondition.class),
         START_BATTLE((byte) 0x66, SCNInstructionStartBattle.class),
         DELAY((byte) 0x67, SCNInstructionDelay.class),
-        SET_TEXTBOX_AUTOCLOSE((byte) 0x68, SCNInstructionSetTexboxAutoclose.class),
+        SET_TEXTBOX_MODE((byte) 0x68, SCNInstructionSetTexboxMode.class),
         DEAL_MAP_DAMAGE((byte) 0x69, SCNInstructionDealMapDamage.class),
         SET_AUTOTALK((byte) 0x6A, SCNInstructionSetAutotalk.class),
         UNKNOWN6B((byte) 0x6B, SCNInstructionUnknown6B.class), // TODO has something to do with tournaments
@@ -106,14 +108,17 @@ public interface SCNInstruction {
         SPAWN_BOULDER((byte) 0x76, SCNInstructionSpawnBoulder.class),
         MOVE_BOULDER((byte) 0x77, SCNInstructionMoveBoulder.class),
         DESPAWN_BOULDER((byte) 0x78, SCNInstructionDespawnBoulder.class),
-        UNKNOWN79((byte) 0x79, SCNInstructionUnknown79.class), // TODO unload model?
-        UNKNOWN7A((byte) 0x7A, SCNInstructionUnknown7A.class), // TODO something with King Sukamon, gets only used once...
-        UNKNOWN7B((byte) 0x7B, SCNInstructionUnknown7B.class), // TODO call some code? horribly crashy, all found uses "kill" your Digimon
-        UNKNOWN7C((byte) 0x7C, SCNInstructionUnknown7C.class), // TODO nothing happened
+        UNLOAD_MODEL((byte) 0x79, SCNInstructionUnloadModel.class),
+        COPY_PSTAT((byte) 0x7A, SCNInstructionCopyPStat.class),
+        SECTION_ON_EXIT((byte) 0x7B, SCNInstructionSectionOnExit.class), 
+        SET_RECT_IMPASSIBLE((byte) 0x7C, SCNInstructionSetRectImpassible.class),
+        SPAWN_SPRITE_AT_LOCATION((byte) 0x7D, SCNInstructionSpawnSpriteAtLocation.class),
         SPAWN_SPRITE_AT_ENTITY((byte) 0x7E, SCNInstructionSpawnSpriteAtEntity.class),
         SET_SCRIPT((byte) 0xFB, SCNInstructionSetScript.class),
         END_SECTION((byte) 0xFE, SCNInstructionEndSection.class),
-        GARBAGE((byte) 0xFF, SCNInstructionGarbage.class);
+        GARBAGE((byte) 0xFF, SCNInstructionGarbage.class),
+        
+        NONE((byte) 0x00, NoneInstruction.class);
 
         private final byte value;
         private final Class<? extends SCNInstruction> instruction;
@@ -131,7 +136,10 @@ public interface SCNInstruction {
             for (Instruction i : values())
                 if (i.getValue() == value)
                     return i;
-                
+            
+            if(value == (byte) 0x81 || value == (byte) 0x82 || value == 0x0D)
+                return NONE;
+            
             throw new UnsupportedOperationException(
                     "No instruction for " + Integer.toHexString(Byte.toUnsignedInt(value)) + " found.");
         }
@@ -143,4 +151,21 @@ public interface SCNInstruction {
     
     public String getCode();
     // public default String getCode() {return "";};
+    
+}
+
+class NoneInstruction implements SCNInstruction {
+    private byte instr;
+    private byte val;
+    
+    public NoneInstruction(SCNFile file, long end) throws IOException {
+        instr = file.readByte(file.getChannel().position() - 1);
+        val = file.readByte();
+    }
+    
+    @Override
+    public String getCode() {
+        return String.format("NONE 0x%02X 0x%02X", instr, val);
+    }
+    
 }

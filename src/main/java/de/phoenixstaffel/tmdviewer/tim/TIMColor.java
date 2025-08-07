@@ -30,10 +30,10 @@ public class TIMColor {
         if (raw == 0x8000)
             return 0xFF000000; // non-transparent black, per definition
             
-        int a = alpha ? 0x80 : 0xFF; 
-        int b = (blue << 3) + (blue >> 2);
-        int r = (red << 3) + (red >> 2);
-        int g = (green << 3) + (green >> 2);
+        int a = alpha ? 0x7F : 0xFF; 
+        int b = (blue << 3);
+        int r = (red << 3);
+        int g = (green << 3);
 
         int outColor = 0;
         outColor |= (a << 24) & 0xFF000000;

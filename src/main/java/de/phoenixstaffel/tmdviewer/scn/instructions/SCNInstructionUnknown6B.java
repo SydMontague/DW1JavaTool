@@ -3,6 +3,7 @@ package de.phoenixstaffel.tmdviewer.scn.instructions;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import de.phoenixstaffel.tmdviewer.scn.SCNFile;
 
@@ -27,6 +28,6 @@ public class SCNInstructionUnknown6B implements SCNInstruction {
 
     @Override
     public String getCode() {
-        return "unknown6B " + values.size();
+        return "unknown6B " + values.stream().map(a -> a.toString()).collect(Collectors.joining(" "));
     }
 }

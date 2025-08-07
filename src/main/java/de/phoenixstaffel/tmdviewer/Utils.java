@@ -1,5 +1,7 @@
 package de.phoenixstaffel.tmdviewer;
 
+import java.nio.charset.Charset;
+
 public class Utils {
         
     public static String getGameCharacter(short value) {
@@ -137,9 +139,9 @@ public class Utils {
             case 0xF308: return "<LOST MOVE>";
             
             default: 
-                System.out.println("Unknown Character: " + value);
-                return "#";
-            
+                    byte[] b = { (byte) (value & 0xFF), (byte) (value >> 0x08) };
+                    String s = new String(b, Charset.forName("Shift_JIS"));
+                    return s;
         }
     }
     

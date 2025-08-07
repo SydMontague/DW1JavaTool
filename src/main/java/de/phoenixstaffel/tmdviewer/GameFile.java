@@ -31,7 +31,7 @@ public class GameFile {
     }
     
     public GameFile(File file) throws IOException {
-        this(file, file.getPath());
+        this(file, file.getName());
     }
     
     public FileChannel getChannel() {
@@ -55,6 +55,7 @@ public class GameFile {
     public byte readByte(long position) throws IOException {
         byteBuf.clear();
         chan.read(byteBuf, position);
+        byteBuf.flip();
         return byteBuf.get();
     }
     

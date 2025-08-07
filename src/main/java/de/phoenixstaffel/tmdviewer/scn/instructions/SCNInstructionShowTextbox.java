@@ -1,6 +1,9 @@
 package de.phoenixstaffel.tmdviewer.scn.instructions;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.ShortBuffer;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,7 +33,7 @@ public class SCNInstructionShowTextbox implements SCNInstruction {
         StringBuilder builder = new StringBuilder();
         for (short value : chars) {
             String c = Utils.getGameCharacter(value);
-            if (c == "\n")
+            if (c.equals("\n"))
                 c = "\\n";
 
             builder.append(c);
